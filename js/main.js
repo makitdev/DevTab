@@ -253,7 +253,9 @@ async function renameGroup(g) {
 }
 
 function deleteGroup(g) {
-  mutate(() => { state.groups = state.groups.filter((x) => x.id !== g.id); }, `deleted group “${g.name}” (${g.items.length} links)`);
+  const links = `${g.items.length} ${g.items.length === 1 ? "link" : "links"}`;
+  if (!window.confirm(`Delete group “${g.name}” and ${links}?`)) return;
+  mutate(() => { state.groups = state.groups.filter((x) => x.id !== g.id); }, `deleted group “${g.name}” (${links})`);
 }
 
 /* ================= settings dialog, help, backup ================= */

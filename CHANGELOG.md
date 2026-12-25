@@ -8,6 +8,7 @@ All notable changes to DevTab are documented here. The format is based on
 
 ### Changed
 
+- Deleting a group now asks for confirmation and shows the group name and link count.
 - README product demo now embeds a local animated GIF.
 
 ### Added
