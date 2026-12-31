@@ -257,3 +257,11 @@ export function faviconFallbackUrl(url) {
   }
   return `${parsed.origin}/favicon.ico`;
 }
+
+// Parses a leading "!<key> <query>" developer search bang, or returns null.
+export function parseBang(input) {
+  const m = /^!([a-z]+)\s+([\s\S]+)$/i.exec(String(input ?? "").trim());
+  if (!m) return null;
+  const query = m[2].trim();
+  return query ? { key: m[1].toLowerCase(), query } : null;
+}

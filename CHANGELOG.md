@@ -6,6 +6,17 @@ All notable changes to DevTab are documented here. The format is based on
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-31
+
+### Added
+
+- Keyboard command palette (`Ctrl+K` / `Cmd+K`) built as a zero-dependency
+  native `<dialog>` to fuzzy-filter bookmarks, built-in themes, ambient effects,
+  density toggle, and app commands (#11).
+- Developer search bangs (`!gh`, `!mdn`, `!so`, `!npm`, `!g`, `!yt`, `!shodan`,
+  `!edb`) in both the prompt and command palette, alongside existing bare
+  prefixes.
+
 ## [1.2.0] - 2026-12-31
 
 ### Added
@@ -113,7 +124,8 @@ All notable changes to DevTab are documented here. The format is based on
 - Six themes, JSON export/import, and Chrome top-sites import.
 - Local-only storage in `chrome.storage.local`; no network requests or analytics.
 
-[Unreleased]: https://github.com/makitdev/DevTab/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/makitdev/DevTab/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/makitdev/DevTab/releases/tag/v1.3.0
 [1.2.0]: https://github.com/makitdev/DevTab/releases/tag/v1.2.0
 [1.1.0]: https://github.com/makitdev/DevTab/releases/tag/v1.1.0
 [1.0.2]: https://github.com/makitdev/DevTab/releases/tag/v1.0.2

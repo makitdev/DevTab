@@ -5,7 +5,7 @@
 A terminal-style new tab for Chrome, built for developers and security learners.<br>
 A command prompt, unlimited grouped links, and a set of offline tools. No logo, no search box, no analytics.
 
-[![Version](https://img.shields.io/badge/version-1.2.0-3fb950?style=flat-square)](https://github.com/makitdev/DevTab/releases/tag/v1.2.0)
+[![Version](https://img.shields.io/badge/version-1.3.0-3fb950?style=flat-square)](https://github.com/makitdev/DevTab/releases/tag/v1.3.0)
 [![Manifest](https://img.shields.io/badge/Chrome-Manifest%20V3-blue?style=flat-square)](manifest.json)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-lightgrey?style=flat-square)](package.json)
 [![Build](https://img.shields.io/badge/build%20step-none-lightgrey?style=flat-square)](package.json)
@@ -81,7 +81,8 @@ Chrome MV3 rejects relative extension paths in `chrome_settings_overrides.homepa
 
 | Key | Action |
 | --- | --- |
-| `/` or `Ctrl+K` | Focus the prompt |
+| `/` | Focus the prompt |
+| `Ctrl+K` / `Cmd+K` | Open command palette (bookmarks, themes, effects, commands) |
 | `t` | Open the workspace |
 | `1`–`9` | Open the numbered pinned link |
 | `?` | Show help |
@@ -94,7 +95,7 @@ Right-click a link to edit, pin, copy or delete it. Drag links to reorder them o
 | Input | Action |
 | --- | --- |
 | `<text>` | Fuzzy-find a shortcut (<kbd>Tab</kbd> completes, <kbd>Enter</kbd> opens) |
-| `g` `gh` `so` `yt` `mdn` `npm` `shodan` `edb` `<query>` | Search the matching site |
+| `!gh` `!mdn` `!so` `!npm` (or `g` `gh` `so` `yt` `mdn` `npm` `shodan` `edb`) `<query>` | Search the matching site |
 | `cve 2024-3094` | Open the NVD entry (any other input searches NVD) |
 | `add <url> [name]` | Add a link to the `inbox` group |
 | `rm <name>` | Delete the best match (with undo) |

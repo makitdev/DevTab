@@ -152,3 +152,12 @@ test("faviconFallbackUrl allows public http(s) origins and blocks local/private/
     assert.equal(C.faviconFallbackUrl(blocked), null, String(blocked));
   }
 });
+
+test("parseBang extracts bang key and query", () => {
+  assert.deepEqual(C.parseBang("!gh devtab extension"), { key: "gh", query: "devtab extension" });
+  assert.deepEqual(C.parseBang("  !MDN   fetch api  "), { key: "mdn", query: "fetch api" });
+  assert.equal(C.parseBang("!gh"), null);
+  assert.equal(C.parseBang("!gh   "), null);
+  assert.equal(C.parseBang("gh devtab"), null);
+  assert.equal(C.parseBang(""), null);
+});
