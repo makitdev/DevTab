@@ -159,3 +159,19 @@ test("THEMES includes developer color schemes and sanitizeImport accepts them", 
   assert.equal(S.THEMES.length, 9);
 });
 
+test("EFFECTS validates values and migrates legacy rain boolean", () => {
+  for (const effect of ["off", "rain", "matrix", "scanlines"]) {
+    assert.ok(S.EFFECTS.includes(effect), `missing effect: ${effect}`);
+    const res = S.sanitizeImport({ app: "devtab", data: { settings: { effect } } });
+    assert.equal(res.settings.effect, effect);
+    assert.equal(res.settings.rain, effect !== "off");
+  }
+  const legacy = S.sanitizeImport({ app: "devtab", data: { settings: { rain: true } } });
+  assert.equal(legacy.settings.effect, "matrix");
+  assert.equal(legacy.settings.rain, true);
+
+  const invalid = S.sanitizeImport({ app: "devtab", data: { settings: { effect: "invalid" } } });
+  assert.equal(invalid.settings.effect, "off");
+  assert.equal(invalid.settings.rain, false);
+});
+

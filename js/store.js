@@ -1,6 +1,7 @@
 import { normalizeUrl, hostOf } from "./codec.js";
 
 export const THEMES = ["github", "matrix", "dracula", "nord", "amber", "cyber", "tokyonight", "catppuccin", "gruvbox"];
+export const EFFECTS = ["off", "rain", "matrix", "scanlines"];
 export const DENSITIES = ["comfortable", "compact"];
 export const STATUSES = ["todo", "testing", "reported", "done"];
 
@@ -11,6 +12,7 @@ export const DEFAULT_SETTINGS = {
   theme: "github",
   density: "comfortable",
   newTab: false,
+  effect: "off",
   rain: false,
   focusMin: 25,
   breakMin: 5,
@@ -72,6 +74,10 @@ export async function loadState() {
   const first = !Array.isArray(saved.groups);
   state.groups = first ? defaultGroups() : saved.groups;
   state.settings = { ...DEFAULT_SETTINGS, ...(saved.settings || {}) };
+  if (!EFFECTS.includes(state.settings.effect)) {
+    state.settings.effect = saved.settings?.rain ? "matrix" : "off";
+  }
+  state.settings.rain = state.settings.effect !== "off";
   state.notes = typeof saved.notes === "string" ? saved.notes : "";
   state.snippets = Array.isArray(saved.snippets) ? saved.snippets : [];
   state.targets = Array.isArray(saved.targets) ? saved.targets : [];
@@ -111,7 +117,8 @@ export function sanitizeImport(raw) {
     theme: THEMES.includes(s.theme) ? s.theme : DEFAULT_SETTINGS.theme,
     density: DENSITIES.includes(s.density) ? s.density : DEFAULT_SETTINGS.density,
     newTab: !!s.newTab,
-    rain: !!s.rain,
+    effect: EFFECTS.includes(s.effect) ? s.effect : (s.rain ? "matrix" : "off"),
+    rain: EFFECTS.includes(s.effect) ? s.effect !== "off" : !!s.rain,
     focusMin: num(s.focusMin, 1, 180, 25),
     breakMin: num(s.breakMin, 1, 60, 5),
   };

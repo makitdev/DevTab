@@ -1,8 +1,8 @@
-import { state, loadState, persist, uid, THEMES, DENSITIES, sanitizeImport } from "./store.js";
+import { state, loadState, persist, uid, THEMES, EFFECTS, DENSITIES, sanitizeImport } from "./store.js";
 import { h, $, btn, iconBtn, toast, copyText, favicon, askText, openDialog } from "./ui.js";
 import { normalizeUrl, fuzzyScore, hostOf, fmtMs } from "./codec.js";
 import { openWorkspace, closeWorkspace, isWorkspaceOpen } from "./workspace.js";
-import { setRain } from "./rain.js";
+import { setEffect } from "./rain.js";
 
 /* ================= data helpers ================= */
 
@@ -41,11 +41,12 @@ function applySettings() {
   document.documentElement.dataset.theme = s.theme;
   document.body.classList.toggle("compact", s.density === "compact");
   $("#ps1").replaceChildren(h("span", { class: "u", text: s.user }), h("span", { class: "at", text: "@newtab" }), h("span", { class: "p", text: ":~$ " }));
-  setRain(s.rain);
+  setEffect(s.effect ?? (s.rain ? "matrix" : "off"));
 }
 
 function setSetting(key, value) {
   state.settings[key] = value;
+  if (key === "effect") state.settings.rain = value !== "off";
   persist("settings");
   applySettings();
   render();
@@ -338,8 +339,8 @@ function openSettings() {
     h("label", { class: "field" }, "prompt name", user),
     h("label", { class: "field" }, "theme", select(THEMES, state.settings.theme, (v) => setSetting("theme", v))),
     h("label", { class: "field" }, "density", select(DENSITIES, state.settings.density, (v) => setSetting("density", v))),
+    h("label", { class: "field" }, "background effect", select(EFFECTS, state.settings.effect, (v) => setSetting("effect", v))),
     h("label", { class: "chk" }, check("newTab", state.settings.newTab), "open links in a new tab"),
-    h("label", { class: "chk" }, check("rain", state.settings.rain), "background rain effect"),
     h("div", { class: "row" }, btn("export backup", exportData), btn("import backup", () => file.click()), btn("reset all", resetAll, "danger")),
     file,
     h("div", { class: "row" },
@@ -359,7 +360,7 @@ function openHelp() {
       ["<text>", "fuzzy-find a shortcut"], ["g gh so yt mdn npm shodan edb <q>", "search that site"], ["cve 2024-3094", "open the NVD page"],
       ["add <url> [name]", "add to the “inbox” group"], ["rm <name>", "delete best match (undo available)"],
       ["theme <name>", THEMES.join(" · ")], ["tools notes snippets targets ports timer", "open a workspace tab"],
-      ["top", "import most-visited sites"], ["rain", "toggle background rain"], ["settings export help docs", ""],
+      ["top", "import most-visited sites"], ["effect <mode>", EFFECTS.join(" · ")], ["rain", "toggle matrix rain"], ["settings export help docs", ""],
     ]),
     h("div", { class: "row" },
       h("a", { class: "linkbtn", href: "https://makitdev.github.io/DevTab/", target: "_blank", rel: "noopener noreferrer", text: "website & docs" }),
@@ -390,7 +391,15 @@ const COMMANDS = {
   docs: { desc: "open project website and docs", run: () => go("https://makitdev.github.io/DevTab/", true) },
   export: { desc: "download a backup", run: exportData },
   top: { desc: "import most-visited sites", run: importTop },
-  rain: { desc: "toggle background rain", run: () => setSetting("rain", !state.settings.rain) },
+  rain: { desc: "toggle matrix rain", run: () => setSetting("effect", state.settings.effect === "matrix" ? "off" : "matrix") },
+  effect: {
+    usage: `[${EFFECTS.join("|")}]`, desc: "switch background effect",
+    run: (a) => {
+      const m = a.trim().toLowerCase();
+      if (EFFECTS.includes(m)) setSetting("effect", m);
+      else toast("effects: " + EFFECTS.join(", "));
+    },
+  },
   tools: { usage: "[tab]", desc: "open the workspace", run: (a) => openWorkspace(a.trim().toLowerCase() || "tools") },
   notes: tab("notes"), snippets: tab("snippets"), targets: tab("targets"), ports: tab("ports"), timer: tab("timer"),
   theme: {

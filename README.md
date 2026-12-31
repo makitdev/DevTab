@@ -5,7 +5,7 @@
 A terminal-style new tab for Chrome, built for developers and security learners.<br>
 A command prompt, unlimited grouped links, and a set of offline tools. No logo, no search box, no analytics.
 
-[![Version](https://img.shields.io/badge/version-1.1.0-3fb950?style=flat-square)](https://github.com/makitdev/DevTab/releases/tag/v1.1.0)
+[![Version](https://img.shields.io/badge/version-1.2.0-3fb950?style=flat-square)](https://github.com/makitdev/DevTab/releases/tag/v1.2.0)
 [![Manifest](https://img.shields.io/badge/Chrome-Manifest%20V3-blue?style=flat-square)](manifest.json)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-lightgrey?style=flat-square)](package.json)
 [![Build](https://img.shields.io/badge/build%20step-none-lightgrey?style=flat-square)](package.json)
@@ -101,7 +101,8 @@ Right-click a link to edit, pin, copy or delete it. Drag links to reorder them o
 | `theme <name>` | Switch theme: `github`, `matrix`, `dracula`, `nord`, `amber`, `cyber`, `tokyonight`, `catppuccin`, `gruvbox` |
 | `tools` `notes` `snippets` `targets` `ports` `timer` | Open a workspace tab |
 | `top` | Import Chrome's most-visited sites |
-| `rain` `settings` `export` `help` `docs` | Toggle rain effect, open preferences, back up data, show help, open the website |
+| `effect <mode>` | Switch background effect: `off`, `rain`, `matrix`, `scanlines` |
+| `rain` `settings` `export` `help` `docs` | Toggle matrix rain, open preferences, back up data, show help, open the website |
 
 ### Workspace
 
