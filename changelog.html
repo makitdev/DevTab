@@ -134,6 +134,28 @@ code{font-family:inherit;background:var(--surface);border:1px solid var(--line);
     </p>
   </section>
 
+  <section class="release" id="unreleased" aria-labelledby="unreleased-heading">
+    <div class="release-meta">
+      <a class="release-tag" id="unreleased-heading" href="#unreleased">Unreleased</a>
+      <div><span class="release-badge unreleased">in progress</span></div>
+      <a class="release-compare" href="https://github.com/makitdev/DevTab/compare/v1.0.1...HEAD">Compare v1.0.1...HEAD &rarr;</a>
+    </div>
+    <div class="release-body">
+      <div class="change-group">
+        <h3><span class="change-dot" aria-hidden="true"></span>Fixed</h3>
+        <ul class="change-list">
+          <li>Shortcut favicons now fall back directly to <code>&lt;origin&gt;/favicon.ico</code> (with <code>referrerPolicy="no-referrer"</code>) when the browser's local <code>/_favicon/</code> cache is unavailable or fails to load — fixing fresh Firefox installs where every link dropped to a single-letter avatar (<a href="https://github.com/makitdev/DevTab/issues/7">#7</a>). Local, loopback, private-network, link-local, <code>.local</code>, single-label, and non-<code>http(s)</code> hosts skip the remote fallback and render the letter badge directly.</li>
+        </ul>
+      </div>
+      <div class="change-group">
+        <h3><span class="change-dot changed" aria-hidden="true"></span>Changed</h3>
+        <ul class="change-list">
+          <li>Updated <code>README.md</code>, <code>SECURITY.md</code>, and OpenSpec specs (<code>browser-integration</code>, <code>extension-security</code>) to document the direct <code>&lt;origin&gt;/favicon.ico</code> fallback boundary honestly. No third-party favicon proxies, analytics, or telemetry were added.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="release" id="v1-0-1" aria-labelledby="v1-0-1-heading">
     <div class="release-meta">
       <a class="release-tag" id="v1-0-1-heading" href="#v1-0-1">1.0.1</a>
