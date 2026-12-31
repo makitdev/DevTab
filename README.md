@@ -43,9 +43,19 @@ It is written in vanilla JavaScript (ES modules) for Manifest V3, with no build 
 
 DevTab is installed as an unpacked extension:
 
+**Chrome / Chromium:**
+
 1. Open `chrome://extensions` and enable **Developer mode**.
 2. Click **Load unpacked** and select the DevTab repository folder.
 3. Open a new tab. Chrome may ask you to confirm keeping the extension's new tab page.
+
+**Firefox (includes Home button / `Alt+Home` override):**
+
+Chrome MV3 rejects relative extension paths in `chrome_settings_overrides.homepage`, so DevTab ships a dedicated `manifest.firefox.json` alongside `manifest.json` (both pointing to `newtab.html`).
+
+1. Download `devtab-firefox-vX.Y.Z.zip` from GitHub Releases and extract it — or copy `manifest.firefox.json` over `manifest.json` in a local clone.
+2. Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…**, and select the extracted `manifest.json`.
+3. DevTab now opens on both **New Tab** (`Ctrl+T`) and **Home** (`Alt+Home`).
 
 ---
 

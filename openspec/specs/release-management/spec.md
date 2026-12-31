@@ -14,7 +14,7 @@ Defines DevTab's CI verification, semantic versioning, GitHub Release zip packag
 - **THEN** all 20 unit tests (`test/codec.test.mjs`: 14, `test/store.test.mjs`: 6) pass and `scripts/validate-manifest.mjs` prints `manifest.json is valid (DevTab 1.0.0)`
 
 ### Requirement: Tagged release packaging and GitHub Release creation
-`.github/workflows/release.yml` SHALL trigger on `v*` tag pushes, verify that `v<manifest.json.version>` equals `$GITHUB_REF_NAME`, run `npm test` and `npm run validate`, assemble `dist/` containing strictly `manifest.json`, `newtab.html`, `LICENSE`, `README.md`, `css/`, `js/`, and `icons/`, archive it as `devtab-$GITHUB_REF_NAME.zip`, and create or clobber-upload the asset to the matching GitHub Release.
+`.github/workflows/release.yml` SHALL trigger on `v*` tag pushes, verify `v<manifest.json.version>` equals `$GITHUB_REF_NAME`, run `npm test` and `npm run validate`, build `devtab-$GITHUB_REF_NAME.zip` (Chrome `manifest.json`) and `devtab-firefox-$GITHUB_REF_NAME.zip` (`manifest.firefox.json` as `manifest.json`) from runtime assets only, and upload both zips to the matching GitHub Release.
 
 #### Scenario: Tag mismatch rejection
 - **WHEN** a pushed tag `v1.1.0` does not match `manifest.json`'s `version` (`1.0.0`)
@@ -23,6 +23,10 @@ Defines DevTab's CI verification, semantic versioning, GitHub Release zip packag
 #### Scenario: Clean extension package contents
 - **WHEN** `devtab-vX.Y.Z.zip` is built by `release.yml`
 - **THEN** it excludes `test/`, `scripts/`, `.github/`, `openspec/`, `devtab.gif`, and `package.json`
+
+#### Scenario: Firefox release archive packaging
+- **WHEN** `devtab-firefox-vX.Y.Z.zip` is built by `release.yml`
+- **THEN** it contains `manifest.firefox.json` as `manifest.json` plus `newtab.html`, `LICENSE`, `README.md`, `css/`, `js/`, and `icons/`, and is uploaded alongside `devtab-vX.Y.Z.zip`
 
 ### Requirement: Idempotent GitHub Packages publishing
 Both `.github/workflows/release.yml` and `.github/workflows/publish-package.yml` (`release: published` and `workflow_dispatch`) SHALL publish `@makitdev/devtab` to `https://npm.pkg.github.com` only if `npm view "<name>@<version>" version` returns `404` / `E404`, skipping cleanly when the version is already published.

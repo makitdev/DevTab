@@ -81,6 +81,42 @@ if (manifest) {
   if (pkg && pkg.homepage && manifest.homepage_url && manifest.homepage_url !== pkg.homepage) {
     fail(`manifest homepage_url "${manifest.homepage_url}" does not match package.json homepage "${pkg.homepage}"`);
   }
+
+  const chromeHomepage = manifest.chrome_settings_overrides?.homepage;
+  if (chromeHomepage !== undefined && !/^https?:\/\//i.test(String(chromeHomepage))) {
+    fail(`manifest.json: chrome_settings_overrides.homepage "${chromeHomepage}" must be an http(s) URL for Chrome MV3 compatibility (put relative overrides in manifest.firefox.json)`);
+  }
+
+  const ff = readJson("manifest.firefox.json");
+  if (ff) {
+    if (ff.manifest_version !== 3) fail("manifest.firefox.json: manifest_version must be 3");
+    for (const key of ["name", "short_name", "version", "description", "homepage_url"]) {
+      if (ff[key] !== manifest[key]) {
+        fail(`manifest.firefox.json: ${key} "${ff[key]}" does not match manifest.json "${manifest[key]}"`);
+      }
+    }
+    if (ff.chrome_url_overrides?.newtab !== overrides.newtab) {
+      fail(`manifest.firefox.json: chrome_url_overrides.newtab "${ff.chrome_url_overrides?.newtab}" does not match manifest.json "${overrides.newtab}"`);
+    }
+    const ffHomepage = ff.chrome_settings_overrides?.homepage;
+    if (!ffHomepage || typeof ffHomepage !== "string") {
+      fail("manifest.firefox.json: chrome_settings_overrides.homepage is required");
+    } else if (!/^https?:\/\//i.test(ffHomepage)) {
+      requireFile(ffHomepage, "manifest.firefox.json chrome_settings_overrides.homepage");
+    }
+    const sortedEntries = (obj) => JSON.stringify(Object.entries(obj ?? {}).sort(([a], [b]) => a.localeCompare(b)));
+    if (sortedEntries(ff.icons) !== sortedEntries(manifest.icons)) {
+      fail("manifest.firefox.json: icons do not match manifest.json");
+    }
+    if (!Array.isArray(ff.permissions)) {
+      fail("manifest.firefox.json: permissions must be an array");
+    } else {
+      const known = new Set(["storage", "favicon", "topSites"]);
+      for (const permission of ff.permissions) {
+        if (!known.has(permission)) warn(`manifest.firefox.json: unexpected permission "${permission}" (update README and SECURITY)`);
+      }
+    }
+  }
 }
 
 for (const warning of warnings) console.warn(`warning: ${warning}`);
@@ -91,4 +127,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`manifest.json is valid (DevTab ${manifest.version})`);
+console.log(`manifest.json and manifest.firefox.json are valid (DevTab ${manifest.version})`);
