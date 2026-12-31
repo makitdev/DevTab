@@ -1,6 +1,6 @@
 import { state, loadState, persist, uid, THEMES, EFFECTS, DENSITIES, sanitizeImport } from "./store.js";
 import { h, $, btn, iconBtn, toast, copyText, favicon, askText, openDialog } from "./ui.js";
-import { normalizeUrl, fuzzyScore, hostOf, fmtMs } from "./codec.js";
+import { normalizeUrl, fuzzyScore, hostOf, fmtMs, parseBang } from "./codec.js";
 import { openWorkspace, closeWorkspace, isWorkspaceOpen } from "./workspace.js";
 import { setEffect } from "./rain.js";
 
@@ -354,10 +354,10 @@ function openHelp() {
   const rows = (pairs) => h("dl", { class: "kv" }, pairs.flatMap(([k, v]) => [h("dt", { text: k }), h("dd", { text: v })]));
   const dlg = h("dialog", { class: "dlg wide" }, h("div", { class: "stack" },
     h("h2", { text: "keys" }),
-    rows([["/  or  ctrl+k", "focus the prompt"], ["t", "open the workspace (tools)"], ["1–9", "open pinned link"], ["?", "this help"], ["esc", "close / clear"], ["right-click a link", "edit, pin, copy, delete"], ["drag a link", "reorder or move between groups"]]),
+    rows([["/ ", "focus the prompt"], ["ctrl+k", "open command palette"], ["t", "open the workspace (tools)"], ["1–9", "open pinned link"], ["?", "this help"], ["esc", "close / clear"], ["right-click a link", "edit, pin, copy, delete"], ["drag a link", "reorder or move between groups"]]),
     h("h2", { text: "prompt commands" }),
     rows([
-      ["<text>", "fuzzy-find a shortcut"], ["g gh so yt mdn npm shodan edb <q>", "search that site"], ["cve 2024-3094", "open the NVD page"],
+      ["<text>", "fuzzy-find a shortcut"], ["!gh !mdn !so !npm <q>", "search bangs (or without !)" ], ["cve 2024-3094", "open the NVD page"],
       ["add <url> [name]", "add to the “inbox” group"], ["rm <name>", "delete best match (undo available)"],
       ["theme <name>", THEMES.join(" · ")], ["tools notes snippets targets ports timer", "open a workspace tab"],
       ["top", "import most-visited sites"], ["effect <mode>", EFFECTS.join(" · ")], ["rain", "toggle matrix rain"], ["settings export help docs", ""],
@@ -449,6 +449,11 @@ function suggestions(raw) {
   const key = head.toLowerCase();
   const arg = v.slice(head.length).trim();
 
+  const bang = parseBang(v);
+  if (bang && ENGINES[bang.key]) {
+    const [label, base] = ENGINES[bang.key];
+    return [{ label: `${label} › ${bang.query}`, sub: "↵ search", run: () => go(base + encodeURIComponent(bang.query)) }];
+  }
   if (ENGINES[key] && arg) {
     const [label, base] = ENGINES[key];
     return [{ label: `${label} › ${arg}`, sub: "↵ search", run: () => go(base + encodeURIComponent(arg)) }];
@@ -522,6 +527,88 @@ function initPrompt() {
   $("#prompt").addEventListener("submit", (e) => { e.preventDefault(); run(sel); });
 }
 
+/* ================= command palette (Ctrl+K) ================= */
+
+function paletteEntries() {
+  const entries = [];
+  for (const { item, group } of allItems()) {
+    entries.push({ label: item.name, sub: `${hostOf(item.url)} · ${group.name}`, search: `${item.name} ${hostOf(item.url)} ${group.name}`, fav: item, run: () => go(item.url) });
+  }
+  for (const theme of THEMES) {
+    entries.push({ label: `theme: ${theme}`, sub: theme === state.settings.theme ? "active" : "switch theme", search: `theme ${theme}`, run: () => setSetting("theme", theme) });
+  }
+  for (const eff of EFFECTS) {
+    entries.push({ label: `effect: ${eff}`, sub: eff === state.settings.effect ? "active" : "background effect", search: `effect ${eff} rain ambient`, run: () => setSetting("effect", eff) });
+  }
+  const nextDensity = state.settings.density === "compact" ? "comfortable" : "compact";
+  entries.push({ label: `density: ${nextDensity}`, sub: `currently ${state.settings.density}`, search: "density compact comfortable toggle", run: () => setSetting("density", nextDensity) });
+  for (const [k, c] of Object.entries(COMMANDS)) {
+    if (c.usage) continue;
+    entries.push({ label: k, sub: c.desc, search: `${k} ${c.desc}`, run: () => c.run("") });
+  }
+  return entries;
+}
+
+function openPalette() {
+  if (document.querySelector("dialog.palette[open]")) return;
+  const input = h("input", { type: "text", placeholder: "Search bookmarks, themes, effects, commands… (!gh, !mdn, !so, !npm)", autocomplete: "off", spellcheck: false, "aria-label": "Command palette" });
+  const list = h("ul", { class: "palette-list", role: "listbox" });
+  const dlg = h("dialog", { class: "dlg palette", "aria-label": "Command palette" }, input, list);
+  let items = [];
+  let sel = 0;
+
+  const filter = (raw) => {
+    const q = raw.trim();
+    const bang = parseBang(q);
+    if (bang && ENGINES[bang.key]) {
+      const [label, base] = ENGINES[bang.key];
+      return [{ label: `${label} › ${bang.query}`, sub: "↵ search", run: () => go(base + encodeURIComponent(bang.query)) }];
+    }
+    const all = paletteEntries();
+    if (!q) return all.slice(0, 24);
+    return all
+      .map((e) => ({ ...e, score: fuzzyScore(q, e.search) }))
+      .filter((e) => e.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 20);
+  };
+
+  const draw = () => {
+    list.replaceChildren(...items.map((it, i) => h("li", {
+      role: "option", "aria-selected": String(i === sel), class: i === sel ? "on" : "",
+      onmousemove: () => { if (sel !== i) { sel = i; draw(); } },
+      onmousedown: (e) => { e.preventDefault(); run(i); },
+    }, it.fav ? favicon(it.fav.url, it.fav.name) : h("span", { class: "fav sym", text: "›" }), h("span", { class: "lbl", text: it.label }), h("span", { class: "sub", text: it.sub || "" }))));
+  };
+
+  const refresh = () => { items = filter(input.value); sel = 0; draw(); };
+  const run = (i) => {
+    const it = items[i];
+    if (!it) return;
+    dlg.close();
+    it.run();
+  };
+
+  input.addEventListener("input", refresh);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (items.length) {
+        sel = (sel + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length;
+        draw();
+        list.children[sel]?.scrollIntoView({ block: "nearest" });
+      }
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      run(sel);
+    }
+  });
+
+  openDialog(dlg);
+  refresh();
+  input.focus();
+}
+
 /* ================= global keys ================= */
 
 function initKeys() {
@@ -536,7 +623,7 @@ function initKeys() {
     }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" && !isWorkspaceOpen()) {
       e.preventDefault();
-      cmd.focus();
+      openPalette();
       return;
     }
     const t = e.target;
