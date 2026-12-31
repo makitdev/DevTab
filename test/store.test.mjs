@@ -150,3 +150,12 @@ test("sanitizeImport handles targets and ports validation", () => {
   assert.equal(result.ports[0].port, 3000);
 });
 
+test("THEMES includes developer color schemes and sanitizeImport accepts them", () => {
+  for (const theme of ["tokyonight", "catppuccin", "gruvbox"]) {
+    assert.ok(S.THEMES.includes(theme), `missing theme: ${theme}`);
+    const result = S.sanitizeImport({ app: "devtab", data: { settings: { theme } } });
+    assert.equal(result.settings.theme, theme);
+  }
+  assert.equal(S.THEMES.length, 9);
+});
+
