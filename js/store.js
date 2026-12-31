@@ -1,6 +1,6 @@
 import { normalizeUrl, hostOf } from "./codec.js";
 
-export const THEMES = ["github", "matrix", "dracula", "nord", "amber", "cyber"];
+export const THEMES = ["github", "matrix", "dracula", "nord", "amber", "cyber", "tokyonight", "catppuccin", "gruvbox"];
 export const DENSITIES = ["comfortable", "compact"];
 export const STATUSES = ["todo", "testing", "reported", "done"];
 

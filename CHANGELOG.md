@@ -6,6 +6,14 @@ All notable changes to DevTab are documented here. The format is based on
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-31
+
+### Added
+
+- Three new built-in developer color themes: `tokyonight` (Tokyo Night),
+  `catppuccin` (Catppuccin Mocha), and `gruvbox` (Gruvbox Dark), bringing the
+  total to nine built-in themes selectable via Settings or `theme <name>` (#9).
+
 ## [1.0.2] - 2026-12-31
 
 ### Added
@@ -90,7 +98,8 @@ All notable changes to DevTab are documented here. The format is based on
 - Six themes, JSON export/import, and Chrome top-sites import.
 - Local-only storage in `chrome.storage.local`; no network requests or analytics.
 
-[Unreleased]: https://github.com/makitdev/DevTab/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/makitdev/DevTab/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/makitdev/DevTab/releases/tag/v1.1.0
 [1.0.2]: https://github.com/makitdev/DevTab/releases/tag/v1.0.2
 [1.0.1]: https://github.com/makitdev/DevTab/releases/tag/v1.0.1
 [1.0.0]: https://github.com/makitdev/DevTab/releases/tag/v1.0.0
