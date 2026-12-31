@@ -3,7 +3,7 @@
 # DevTab
 
 A terminal-style new tab for Chrome, built for developers and security learners.<br>
-A command prompt, unlimited grouped links, and a set of offline tools. No logo, no search box, no network calls.
+A command prompt, unlimited grouped links, and a set of offline tools. No logo, no search box, no analytics.
 
 [![Version](https://img.shields.io/badge/version-1.0.1-3fb950?style=flat-square)](https://github.com/makitdev/DevTab/releases/tag/v1.0.1)
 [![Manifest](https://img.shields.io/badge/Chrome-Manifest%20V3-blue?style=flat-square)](manifest.json)
@@ -20,7 +20,7 @@ A command prompt, unlimited grouped links, and a set of offline tools. No logo, 
 
 DevTab replaces Chrome's new tab page with a keyboard-first command prompt. Type to find a saved link, jump to a site-specific search, look up a CVE, or open a workspace of small utilities that run entirely inside the page.
 
-It is written in vanilla JavaScript (ES modules) for Manifest V3, with no build step, no dependencies, and no network requests of its own.
+It is written in vanilla JavaScript (ES modules) for Manifest V3, with no build step, no dependencies, and no analytics or third-party proxies.
 
 ## Product demo
 
@@ -95,14 +95,16 @@ Right-click a link to edit, pin, copy or delete it. Drag links to reorder them o
 
 ## Privacy
 
-DevTab makes no network requests of its own and collects no analytics. All data lives in `chrome.storage.local` on your machine. Nothing is synced or sent anywhere.
+DevTab collects no analytics and uses no third-party favicon proxies. All data lives in `chrome.storage.local` on your machine. Nothing is synced or sent anywhere.
+
+When the browser's local favicon cache is unavailable or fails (for example, on Firefox or unvisited profiles), DevTab falls back to requesting `<origin>/favicon.ico` directly with `no-referrer` for non-local `http(s)` links, skipping loopback, private-network, link-local, `.local`, and single-label hosts. The only other programmatic request is the user-configured localhost port check in the workspace.
 
 Settings provides JSON export and import for backups. Imports are validated, and any non-http(s) link is dropped.
 
 | Permission | Purpose |
 | --- | --- |
 | `storage` | Save your links, notes and settings |
-| `favicon` | Show site icons from Chrome's cache |
+| `favicon` | Show site icons from Chrome's cache (falls back to `<origin>/favicon.ico` for public `http(s)` links) |
 | `topSites` | Used only by the `top` command |
 
 ---

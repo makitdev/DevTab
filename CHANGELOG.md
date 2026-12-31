@@ -6,6 +6,22 @@ All notable changes to DevTab are documented here. The format is based on
 
 ## [Unreleased]
 
+### Fixed
+
+- Shortcut favicons now fall back directly to `<origin>/favicon.ico` (with
+  `referrerPolicy="no-referrer"`) when the browser's local `/_favicon/` cache is
+  unavailable or fails to load — fixing fresh Firefox installs where every link
+  dropped to a single-letter avatar (#7). Local, loopback, private-network,
+  link-local, `.local`, single-label, and non-`http(s)` hosts skip the remote
+  fallback and render the letter badge directly.
+
+### Changed
+
+- Updated `README.md`, `SECURITY.md`, and OpenSpec specs (`browser-integration`,
+  `extension-security`) to document the direct `<origin>/favicon.ico` fallback
+  boundary honestly. No third-party favicon proxies, analytics, or telemetry
+  were added.
+
 ## [1.0.1] - 2026-12-31
 
 ### Added

@@ -115,3 +115,40 @@ test("hostOf", () => {
   assert.equal(C.hostOf("http://localhost:3000/x"), "localhost:3000");
   assert.equal(C.hostOf("nope"), "");
 });
+
+test("faviconFallbackUrl allows public http(s) origins and blocks local/private/invalid URLs", () => {
+  assert.equal(C.faviconFallbackUrl("https://github.com/makitdev/DevTab"), "https://github.com/favicon.ico");
+  assert.equal(C.faviconFallbackUrl("http://example.com:8080/path?x=1"), "http://example.com:8080/favicon.ico");
+  assert.equal(C.faviconFallbackUrl("https://[2606:4700:4700::1111]/dns"), "https://[2606:4700:4700::1111]/favicon.ico");
+  assert.equal(C.faviconFallbackUrl("https://93.184.216.34/page"), "https://93.184.216.34/favicon.ico");
+
+  for (const blocked of [
+    "",
+    null,
+    "not-a-url",
+    "javascript:alert(1)",
+    "data:image/png;base64,abc",
+    "file:///etc/passwd",
+    "ftp://example.com/file",
+    "http://localhost:3000",
+    "http://localhost./",
+    "http://app.localhost/home",
+    "http://printer.local/",
+    "http://intranet/dashboard",
+    "http://127.0.0.1:8080",
+    "http://127.5.6.7/",
+    "http://0.0.0.0:8000",
+    "http://10.0.0.1/",
+    "http://172.16.0.1/",
+    "http://172.31.255.254/",
+    "http://192.168.1.1/",
+    "http://169.254.169.254/latest/meta-data/",
+    "http://[::1]:3000/",
+    "http://[::]/",
+    "http://[::ffff:127.0.0.1]/",
+    "http://[fd00::1]/",
+    "http://[fe80::1]/",
+  ]) {
+    assert.equal(C.faviconFallbackUrl(blocked), null, String(blocked));
+  }
+});
