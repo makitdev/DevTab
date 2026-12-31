@@ -6,6 +6,17 @@ All notable changes to DevTab are documented here. The format is based on
 
 ## [Unreleased]
 
+### Added
+
+- Dedicated `manifest.firefox.json` with `chrome_settings_overrides.homepage` set
+  to `newtab.html` (and omitting Chromium-only `favicon` permission) so
+  Firefox's Home button and `Alt+Home` open DevTab while keeping `manifest.json`
+  Chrome MV3 compatible (#8).
+- Release workflow now builds and attaches `devtab-firefox-vX.Y.Z.zip`
+  alongside `devtab-vX.Y.Z.zip`, and `scripts/validate-manifest.mjs` enforces
+  parity between both manifests and rejects relative
+  `chrome_settings_overrides.homepage` paths in `manifest.json`.
+
 ### Fixed
 
 - Shortcut favicons now fall back directly to `<origin>/favicon.ico` (with

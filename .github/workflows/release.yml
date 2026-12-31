@@ -40,14 +40,18 @@ jobs:
             exit 1
           fi
 
-      - name: Build extension zip
+      - name: Build extension zips
         run: |
           set -euo pipefail
-          rm -rf dist
-          mkdir -p dist
+          rm -rf dist dist-firefox
+          mkdir -p dist dist-firefox
           cp manifest.json newtab.html LICENSE README.md dist/
           cp -R css js icons dist/
           (cd dist && zip -r "../devtab-$GITHUB_REF_NAME.zip" .)
+          cp manifest.firefox.json dist-firefox/manifest.json
+          cp newtab.html LICENSE README.md dist-firefox/
+          cp -R css js icons dist-firefox/
+          (cd dist-firefox && zip -r "../devtab-firefox-$GITHUB_REF_NAME.zip" .)
 
       - name: Publish GitHub Release
         env:
@@ -58,9 +62,9 @@ jobs:
           view_rc=$?
           set -e
           if [ "$view_rc" -eq 0 ]; then
-            gh release upload "$GITHUB_REF_NAME" "devtab-$GITHUB_REF_NAME.zip" --clobber
+            gh release upload "$GITHUB_REF_NAME" "devtab-$GITHUB_REF_NAME.zip" "devtab-firefox-$GITHUB_REF_NAME.zip" --clobber
           elif echo "$view_out" | grep -qi "release not found"; then
-            gh release create "$GITHUB_REF_NAME" "devtab-$GITHUB_REF_NAME.zip" \
+            gh release create "$GITHUB_REF_NAME" "devtab-$GITHUB_REF_NAME.zip" "devtab-firefox-$GITHUB_REF_NAME.zip" \
               --title "DevTab $GITHUB_REF_NAME" \
               --generate-notes
           else
