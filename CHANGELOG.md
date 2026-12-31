@@ -6,6 +6,21 @@ All notable changes to DevTab are documented here. The format is based on
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-31
+
+### Added
+
+- Multi-mode ambient background effects selector (`off`, `rain`, `matrix`,
+  `scanlines`) in Settings and via the `effect <mode>` prompt command (#10).
+- Pure CSS retro monitor `scanlines` overlay running with zero canvas loop,
+  plus subtle angled falling `rain` streaks.
+
+### Changed
+
+- Legacy `settings.rain: true` values automatically migrate to
+  `settings.effect: "matrix"`; `rain` command toggles between `matrix` and
+  `off`.
+
 ## [1.1.0] - 2026-12-31
 
 ### Added
@@ -98,7 +113,8 @@ All notable changes to DevTab are documented here. The format is based on
 - Six themes, JSON export/import, and Chrome top-sites import.
 - Local-only storage in `chrome.storage.local`; no network requests or analytics.
 
-[Unreleased]: https://github.com/makitdev/DevTab/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/makitdev/DevTab/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/makitdev/DevTab/releases/tag/v1.2.0
 [1.1.0]: https://github.com/makitdev/DevTab/releases/tag/v1.1.0
 [1.0.2]: https://github.com/makitdev/DevTab/releases/tag/v1.0.2
 [1.0.1]: https://github.com/makitdev/DevTab/releases/tag/v1.0.1
