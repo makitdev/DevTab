@@ -230,3 +230,30 @@ export function normalizeUrl(input) {
   if (parsed.protocol !== "http:" && parsed.protocol !== "https:") throw new Error("only http(s) links are allowed");
   return parsed.href;
 }
+
+// Returns <origin>/favicon.ico for public http(s) URLs, or null for local/private/invalid ones.
+export function faviconFallbackUrl(url) {
+  let parsed;
+  try {
+    parsed = new URL(String(url ?? ""));
+  } catch {
+    return null;
+  }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+  const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, "").replace(/\.+$/, "");
+  if (!host) return null;
+  if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local")) return null;
+  if (host.includes(":")) {
+    if (host === "::1" || host === "::" || host.startsWith("::ffff:") || /^f[cd]/.test(host) || /^fe[89ab]/.test(host)) return null;
+  } else if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
+    const [a, b, c, d] = host.split(".").map(Number);
+    if (a > 255 || b > 255 || c > 255 || d > 255) return null;
+    if (a === 0 || a === 10 || a === 127) return null;
+    if (a === 169 && b === 254) return null;
+    if (a === 172 && b >= 16 && b <= 31) return null;
+    if (a === 192 && b === 168) return null;
+  } else if (!host.includes(".")) {
+    return null;
+  }
+  return `${parsed.origin}/favicon.ico`;
+}

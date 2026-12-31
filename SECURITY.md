@@ -37,7 +37,9 @@ In scope:
 - Cross-site scripting or injection through link names, URLs, notes, snippets,
   imported backups, or rendered tool output.
 - Escaping the extension's permission model or reading data it should not access.
-- Unexpected network requests; DevTab should make none of its own.
+- Unexpected network requests outside user-triggered navigation, user-configured
+  localhost port checks, and direct `<origin>/favicon.ico` image fallbacks for
+  non-local `http(s)` links.
 - Data loss or corruption caused by import/export handling.
 
 Out of scope:
@@ -54,8 +56,15 @@ DevTab stores everything in `chrome.storage.local` on the local machine. It does
 sync, transmit, or collect data. It requests three permissions:
 
 - `storage` to save your links, notes, snippets, and settings.
-- `favicon` to show site icons from Chrome's local cache.
+- `favicon` to show site icons from Chrome's local cache. When unavailable or
+  when loading fails (for example, on Firefox), DevTab falls back directly to
+  `<origin>/favicon.ico` with `referrerPolicy="no-referrer"` for non-local
+  `http(s)` links, skipping loopback, RFC1918 private, link-local, `.local`,
+  and single-label hostnames.
 - `topSites` only when you run the `top` command.
 
-There are no analytics, remote scripts, or third-party services. Backups are
+There are no analytics, remote scripts, or third-party favicon proxy services.
+The only programmatic `fetch` call is the user-configured localhost port check
+(`http://localhost:<port>/`). Note that public DNS names pointing to internal
+IPs cannot be distinguished statically from external sites. Backups are
 validated on import, and non-`http(s)` links are dropped.

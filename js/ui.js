@@ -1,5 +1,7 @@
 // Small DOM helpers. Everything user-supplied goes through textContent, never innerHTML.
 
+import { faviconFallbackUrl } from "./codec.js";
+
 export const $ = (sel, root = document) => root.querySelector(sel);
 
 export function h(tag, props, ...kids) {
@@ -41,27 +43,46 @@ export async function copyText(text, what = "copied") {
   }
 }
 
-// Site icon from Chrome's own favicon cache; falls back to the first letter.
+// Site icon from the browser's favicon cache, falling back to <origin>/favicon.ico, then the first letter.
 export function favicon(url, name) {
   const letter = (name || "?").trim().charAt(0).toUpperCase() || "?";
   const wrap = h("span", { class: "fav", "aria-hidden": "true" });
+  const fallback = () => {
+    wrap.classList.add("fallback");
+    wrap.replaceChildren(letter);
+  };
+
+  let localSrc = null;
   try {
     if (typeof chrome !== "undefined" && chrome?.runtime?.getURL) {
-      const img = h("img", { alt: "", width: 16, height: 16 });
-      img.addEventListener("error", () => {
-        wrap.classList.add("fallback");
-        wrap.replaceChildren(letter);
-      });
       const u = new URL(chrome.runtime.getURL("/_favicon/"));
       u.searchParams.set("pageUrl", url);
       u.searchParams.set("size", "32");
-      img.src = u.toString();
-      wrap.append(img);
-      return wrap;
+      localSrc = u.toString();
     }
   } catch {}
-  wrap.classList.add("fallback");
-  wrap.replaceChildren(letter);
+
+  const remoteSrc = faviconFallbackUrl(url);
+  const firstSrc = localSrc || remoteSrc;
+  if (!firstSrc) {
+    fallback();
+    return wrap;
+  }
+
+  const img = h("img", { alt: "", width: 16, height: 16, decoding: "async" });
+  let triedRemote = !localSrc;
+  img.addEventListener("error", () => {
+    if (!triedRemote && remoteSrc) {
+      triedRemote = true;
+      img.referrerPolicy = "no-referrer";
+      img.src = remoteSrc;
+      return;
+    }
+    fallback();
+  });
+  if (!localSrc) img.referrerPolicy = "no-referrer";
+  img.src = firstSrc;
+  wrap.append(img);
   return wrap;
 }
 
