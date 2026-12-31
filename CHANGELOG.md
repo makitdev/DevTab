@@ -6,6 +6,8 @@ All notable changes to DevTab are documented here. The format is based on
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-31
+
 ### Added
 
 - Dedicated `changelog.html` page and navbar link on the DevTab website
@@ -55,5 +57,6 @@ All notable changes to DevTab are documented here. The format is based on
 - Six themes, JSON export/import, and Chrome top-sites import.
 - Local-only storage in `chrome.storage.local`; no network requests or analytics.
 
-[Unreleased]: https://github.com/makitdev/DevTab/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/makitdev/DevTab/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/makitdev/DevTab/releases/tag/v1.0.1
 [1.0.0]: https://github.com/makitdev/DevTab/releases/tag/v1.0.0
