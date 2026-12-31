@@ -13,14 +13,21 @@ workflow is deliberately simple.
 
 ## Run it locally
 
-DevTab has no build step and no dependencies. You only need Chrome (or any
-Chromium-based browser) to run it.
+DevTab has no build step and no dependencies. You can run it unpacked in Chrome (or any Chromium-based browser) or temporarily in Firefox.
+
+**Chrome / Chromium:**
 
 1. Open `chrome://extensions` and turn on **Developer mode**.
 2. Click **Load unpacked** and select this repository folder.
 3. Open a new tab. Chrome may ask you to confirm keeping the extension's new tab page.
 4. After editing, click the reload icon on the DevTab card at `chrome://extensions`,
    then open a new tab.
+
+**Firefox:**
+
+1. Copy `manifest.firefox.json` to a temporary directory alongside `newtab.html`, `css/`, `js/`, and `icons/` as `manifest.json` (or extract `devtab-firefox-vX.Y.Z.zip`).
+2. Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…**, and select that `manifest.json`.
+3. After editing, click **Reload** next to DevTab. Keep `manifest.json` in git Chrome-compatible; put Firefox-only homepage overrides in `manifest.firefox.json`.
 
 ## Test it
 
