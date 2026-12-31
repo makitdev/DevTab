@@ -5,7 +5,7 @@
 A terminal-style new tab for Chrome, built for developers and security learners.<br>
 A command prompt, unlimited grouped links, and a set of offline tools. No logo, no search box, no analytics.
 
-[![Version](https://img.shields.io/badge/version-1.0.1-3fb950?style=flat-square)](https://github.com/makitdev/DevTab/releases/tag/v1.0.1)
+[![Version](https://img.shields.io/badge/version-1.0.2-3fb950?style=flat-square)](https://github.com/makitdev/DevTab/releases/tag/v1.0.2)
 [![Manifest](https://img.shields.io/badge/Chrome-Manifest%20V3-blue?style=flat-square)](manifest.json)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-lightgrey?style=flat-square)](package.json)
 [![Build](https://img.shields.io/badge/build%20step-none-lightgrey?style=flat-square)](package.json)
@@ -56,6 +56,22 @@ Chrome MV3 rejects relative extension paths in `chrome_settings_overrides.homepa
 1. Download `devtab-firefox-vX.Y.Z.zip` from GitHub Releases and extract it — or copy `manifest.firefox.json` over `manifest.json` in a local clone.
 2. Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…**, and select the extracted `manifest.json`.
 3. DevTab now opens on both **New Tab** (`Ctrl+T`) and **Home** (`Alt+Home`).
+
+### Firefox Setup & Compatibility
+
+- **Temporary loading during development:** Firefox removes temporary add-ons on browser restart. After editing source files, click **Reload** next to DevTab on `about:debugging#/runtime/this-firefox`.
+- **Permissions in Firefox:** `manifest.firefox.json` requests only `storage` and `topSites`. The Chromium-only `favicon` permission is omitted to avoid unknown-permission warnings.
+- **Compatibility requirements:** Firefox MV3 (desktop) with support for `chrome_url_overrides.newtab` and `chrome_settings_overrides.homepage`. Note that `manifest.firefox.json` does not set a `browser_specific_settings.gecko.id`, which is fine for temporary unpacked loading; signing for permanent installation via AMO requires choosing an add-on ID.
+- **Browser differences (Chrome vs. Firefox):**
+
+| Feature | Chrome / Chromium (`manifest.json`) | Firefox (`manifest.firefox.json`) |
+| --- | --- | --- |
+| New Tab override | `chrome_url_overrides.newtab` → `newtab.html` | `chrome_url_overrides.newtab` → `newtab.html` |
+| Home button / `Alt+Home` | Not overridden (Chrome rejects relative paths) | `chrome_settings_overrides.homepage` → `newtab.html` |
+| Permissions | `storage`, `favicon`, `topSites` | `storage`, `topSites` |
+| Favicons | Local `/_favicon/` cache first, then `<origin>/favicon.ico` fallback, then initial badge | Direct `<origin>/favicon.ico` fallback (public `http(s)` only, `no-referrer`), then initial badge |
+| Release archive | `devtab-vX.Y.Z.zip` | `devtab-firefox-vX.Y.Z.zip` |
+| `top` command | Imports Chromium `topSites` | Uses `chrome.topSites.get` when exposed; shows toast if unavailable |
 
 ---
 

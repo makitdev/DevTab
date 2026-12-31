@@ -1,6 +1,6 @@
 {
   "name": "@makitdev/devtab",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "module",
   "description": "Terminal-style new tab for developers and security learners (Chrome, Manifest V3).",
   "license": "Apache-2.0",

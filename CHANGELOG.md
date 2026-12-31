@@ -6,6 +6,8 @@ All notable changes to DevTab are documented here. The format is based on
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-31
+
 ### Added
 
 - Dedicated `manifest.firefox.json` with `chrome_settings_overrides.homepage` set
@@ -16,6 +18,10 @@ All notable changes to DevTab are documented here. The format is based on
   alongside `devtab-vX.Y.Z.zip`, and `scripts/validate-manifest.mjs` enforces
   parity between both manifests and rejects relative
   `chrome_settings_overrides.homepage` paths in `manifest.json`.
+- Dedicated **Firefox Setup & Compatibility** documentation in `README.md` and
+  Firefox local testing notes in `CONTRIBUTING.md`, covering temporary loading,
+  permissions, compatibility requirements, and Chrome vs. Firefox differences
+  (#6).
 
 ### Fixed
 
@@ -84,6 +90,7 @@ All notable changes to DevTab are documented here. The format is based on
 - Six themes, JSON export/import, and Chrome top-sites import.
 - Local-only storage in `chrome.storage.local`; no network requests or analytics.
 
-[Unreleased]: https://github.com/makitdev/DevTab/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/makitdev/DevTab/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/makitdev/DevTab/releases/tag/v1.0.2
 [1.0.1]: https://github.com/makitdev/DevTab/releases/tag/v1.0.1
 [1.0.0]: https://github.com/makitdev/DevTab/releases/tag/v1.0.0
