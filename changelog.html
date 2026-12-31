@@ -142,6 +142,13 @@ code{font-family:inherit;background:var(--surface);border:1px solid var(--line);
     </div>
     <div class="release-body">
       <div class="change-group">
+        <h3><span class="change-dot" aria-hidden="true"></span>Added</h3>
+        <ul class="change-list">
+          <li>Dedicated <code>manifest.firefox.json</code> with <code>chrome_settings_overrides.homepage</code> set to <code>newtab.html</code> (and omitting Chromium-only <code>favicon</code> permission) so Firefox's Home button and <code>Alt+Home</code> open DevTab while keeping <code>manifest.json</code> Chrome MV3 compatible (<a href="https://github.com/makitdev/DevTab/issues/8">#8</a>).</li>
+          <li>Release workflow now builds and attaches <code>devtab-firefox-vX.Y.Z.zip</code> alongside <code>devtab-vX.Y.Z.zip</code>, and <code>scripts/validate-manifest.mjs</code> enforces parity between both manifests and rejects relative <code>chrome_settings_overrides.homepage</code> paths in <code>manifest.json</code>.</li>
+        </ul>
+      </div>
+      <div class="change-group">
         <h3><span class="change-dot" aria-hidden="true"></span>Fixed</h3>
         <ul class="change-list">
           <li>Shortcut favicons now fall back directly to <code>&lt;origin&gt;/favicon.ico</code> (with <code>referrerPolicy="no-referrer"</code>) when the browser's local <code>/_favicon/</code> cache is unavailable or fails to load — fixing fresh Firefox installs where every link dropped to a single-letter avatar (<a href="https://github.com/makitdev/DevTab/issues/7">#7</a>). Local, loopback, private-network, link-local, <code>.local</code>, single-label, and non-<code>http(s)</code> hosts skip the remote fallback and render the letter badge directly.</li>
