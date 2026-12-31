@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en" data-theme="github">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contributors - DevTab</title>
+<meta name="description" content="Maintainers and contributors building DevTab, an open-source terminal-style new tab extension for Chrome and Firefox.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DevTab">
+<meta property="og:title" content="Contributors - DevTab">
+<meta property="og:description" content="Maintainers and community contributors behind DevTab.">
+<meta property="og:url" content="https://makitdev.github.io/DevTab/contributors.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d1117'/%3E%3Cpath d='M4 4l6 4-6 4' stroke='%233fb950' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("devtab-theme");
+    if (["github", "matrix", "dracula", "nord", "amber", "cyber"].indexOf(t) !== -1) {
+      document.documentElement.setAttribute("data-theme", t);
+    }
+  } catch (e) {}
+})();
+</script>
+<style>:root,[data-theme="github"]{--bg:#0d1117;--surface:#161b22;--line:#30363d;--text:#c9d1d9;--muted:#8b949e;--accent:#3fb950;--danger:#f85149;--warning:#d29922;--on-accent:#0d1117;}
+[data-theme="matrix"]{--bg:#030a05;--surface:#07130b;--line:#12361c;--text:#9cf5ae;--muted:#6fbf82;--accent:#00ff41;--danger:#ff5c5c;--warning:#ffd166;--on-accent:#030a05;}
+[data-theme="dracula"]{--bg:#282a36;--surface:#303341;--line:#44475a;--text:#f8f8f2;--muted:#b0b8dc;--accent:#50fa7b;--danger:#ff6e6e;--warning:#f1fa8c;--on-accent:#282a36;}
+[data-theme="nord"]{--bg:#2e3440;--surface:#3b4252;--line:#4c566a;--text:#e5e9f0;--muted:#aeb8cc;--accent:#88c0d0;--danger:#e6a48f;--warning:#ebcb8b;--on-accent:#2e3440;}
+[data-theme="amber"]{--bg:#100b02;--surface:#191105;--line:#3a2a0a;--text:#ffcf70;--muted:#c99a3e;--accent:#ffb000;--danger:#ff7a55;--warning:#ffd166;--on-accent:#100b02;}
+[data-theme="cyber"]{--bg:#05080f;--surface:#0a101c;--line:#1b2a44;--text:#d8f3ff;--muted:#8fb3c7;--accent:#00f0ff;--danger:#ff6b87;--warning:#ffd166;--on-accent:#05080f;}
+*,*::before,*::after{box-sizing:border-box;}
+html{color-scheme:dark;}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.65 "JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;-webkit-text-size-adjust:100%;}
+::selection{background:var(--accent);color:var(--bg);}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;}
+a:hover{text-decoration-thickness:2px;}
+p{margin:0 0 16px;}
+p:last-child{margin-bottom:0;}
+h1,h2,h3{font-weight:600;}
+code{font-family:inherit;background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:1px 5px;color:var(--text);font-size:.92em;}
+.skip{position:absolute;left:16px;top:-80px;z-index:100;background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:8px 12px;color:var(--text);text-decoration:none;}
+.skip:focus{top:16px;}
+.page{max-width:1120px;margin:0 auto;padding:0 32px;--rail:64px;--rail-gap:24px;}
+.site-head{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px;padding:14px 0;background:var(--bg);}
+.wordmark{grid-column:1;color:var(--text);font-size:15px;font-weight:600;text-decoration:none;letter-spacing:.01em;white-space:nowrap;}
+.wordmark:hover{text-decoration:underline;text-underline-offset:4px;}
+.brand-logo{grid-column:2;justify-self:center;display:block;line-height:0;}
+.brand-logo img{width:28px;height:28px;border-radius:7px;}
+.site-nav{grid-column:3;justify-self:end;display:flex;align-items:center;gap:14px;font-size:12.5px;white-space:nowrap;}
+.site-nav a{color:var(--muted);text-decoration:none;}
+.site-nav a:hover{color:var(--text);text-decoration:underline;text-underline-offset:4px;}
+.site-nav a[aria-current="page"]{color:var(--accent);}
+.site-nav .github-star{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid var(--line);border-radius:4px;color:var(--text);}
+.github-star svg{width:14px;height:14px;fill:currentColor;}
+.star-count{padding-left:6px;border-left:1px solid var(--line);font-variant-numeric:tabular-nums;}
+.hero{padding:64px 0 36px;}
+.hero h1{margin:0 0 14px;font-size:clamp(1.75rem,4.4vw,2.75rem);line-height:1.12;letter-spacing:-.02em;}
+.lede{max-width:68ch;margin:0;color:var(--text);font-size:clamp(1rem,1.5vw,1.1rem);line-height:1.6;}
+.status-line{display:inline-flex;align-items:center;gap:8px;margin:18px 0 0;padding:5px 10px;border:1px solid var(--line);border-radius:3px;background:var(--surface);color:var(--muted);font-size:12px;line-height:1.4;}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex:none;}
+.status-line[data-state="live"] .status-dot{background:var(--accent);}
+.status-line[data-state="fallback"] .status-dot{background:var(--warning);}
+.meta-links{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:20px;font-size:12px;color:var(--muted);}
+.meta-links a{color:var(--accent);}
+.summary-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:4px;background:var(--surface);overflow:hidden;}
+.summary-item{padding:14px 18px;border-right:1px solid var(--line);}
+.summary-item:last-child{border-right:0;}
+.summary-label{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+.summary-value{display:block;margin-top:4px;font-size:1.15rem;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums;}
+.group-section{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px 36px;align-items:start;}
+.group-meta{position:sticky;top:76px;}
+.group-title{margin:0;font-size:1.05rem;font-weight:600;color:var(--text);}
+.group-count{display:block;margin-top:6px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;}
+.group-note{display:block;margin-top:4px;color:var(--muted);font-size:12px;line-height:1.5;}
+.group-body{min-width:0;}
+.card-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.contrib-card{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:4px;background:var(--surface);min-width:0;transition:border-color .12s;}
+.contrib-card:hover{border-color:var(--accent);}
+.contrib-card.is-maintainer{border-left:2px solid var(--accent);}
+.avatar{width:48px;height:48px;border-radius:4px;border:1px solid var(--line);background:var(--bg);object-fit:cover;flex:none;display:block;}
+.avatar-fallback{display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:14px;font-weight:600;letter-spacing:.04em;}
+.contrib-info{min-width:0;flex:1;}
+.contrib-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0;}
+.contrib-login{font-size:15px;font-weight:600;color:var(--text);text-decoration:none;overflow-wrap:anywhere;}
+.contrib-login:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
+.role-badge{display:inline-block;padding:1px 6px;border:1px solid var(--accent);border-radius:3px;color:var(--accent);font-size:10.5px;line-height:1.5;white-space:nowrap;}
+.contrib-stats{margin:4px 0 0;font-size:12.5px;color:var(--text);font-variant-numeric:tabular-nums;}
+.contrib-url{margin:2px 0 0;font-size:11.5px;color:var(--muted);overflow-wrap:anywhere;}
+.contrib-url a{color:var(--muted);text-decoration:none;}
+.contrib-url a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
+.empty-note{margin:0;padding:16px;border:1px dashed var(--line);border-radius:4px;color:var(--muted);font-size:13px;}
+.cta-box{padding:18px 20px;border:1px solid var(--line);border-radius:4px;background:var(--surface);}
+.cta-box p{font-size:13.5px;line-height:1.65;}
+.cta-links{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:12px;font-size:12.5px;}
+.site-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:20px 32px;margin-top:96px;padding:28px 0 44px;border-top:1px solid var(--line);}
+.foot-brand{font-size:18px;font-weight:600;}
+.foot-version{margin-left:8px;color:var(--muted);font-size:12px;font-weight:400;}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;}
+.foot-links a{color:var(--muted);text-decoration:none;}
+.foot-links a:hover{color:var(--text);text-decoration:underline;text-underline-offset:3px;}
+@media (max-width:1100px){.site-head{grid-template-columns:1fr auto 1fr;gap:10px 16px;}
+.wordmark{grid-column:1;grid-row:1;}
+.brand-logo{grid-column:2;grid-row:1;}
+.site-nav{grid-column:1 / -1;grid-row:2;justify-self:center;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;}
+}
+@media (max-width:760px){.page{padding:0 18px;--rail:0px;--rail-gap:10px;}
+.site-head{padding:10px 0;}
+.hero{padding:40px 0 28px;}
+.summary-bar{grid-template-columns:1fr;}
+.summary-item{border-right:0;border-bottom:1px solid var(--line);}
+.summary-item:last-child{border-bottom:0;}
+.group-section{margin-top:40px;grid-template-columns:1fr;gap:16px;}
+.group-meta{position:static;}
+.site-foot{margin-top:64px;padding-bottom:32px;}
+}
+@media (max-width:520px){.site-nav{gap:8px 12px;}
+.card-grid{grid-template-columns:1fr;}
+.contrib-card{padding:14px;}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth;}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">skip to content</a>
+<div class="page">
+<header class="site-head">
+  <a class="wordmark" href="index.html">devtab</a>
+  <a class="brand-logo" href="index.html" aria-label="DevTab home"><img src="icons/icon32.png" alt="" aria-hidden="true"></a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="index.html#demo">Demo</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="contributors.html" aria-current="page">Contributors</a>
+    <a href="https://github.com/makitdev/DevTab">GitHub</a>
+    <a class="github-star" href="https://github.com/makitdev/DevTab" aria-label="Star DevTab on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .75a.75.75 0 0 1 .673.418l1.94 3.93 4.337.63a.75.75 0 0 1 .416 1.28l-3.138 3.058.741 4.319a.75.75 0 0 1-1.088.79L8 13.136l-3.881 2.04a.75.75 0 0 1-1.088-.79l.741-4.32L.634 7.01a.75.75 0 0 1 .416-1.28l4.337-.63 1.94-3.93A.75.75 0 0 1 8 .75Z"/></svg>
+      <span>Star</span>
+      <span class="star-count" id="star-count" aria-live="polite">…</span>
+    </a>
+    <a href="index.html#install">Install</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="contributors-title">
+    <h1 id="contributors-title">Contributors</h1>
+    <p class="lede">The people building and maintaining DevTab. Contribution counts reflect commits on <code>main</code> as reported by GitHub.</p>
+    <p class="status-line" id="data-status" data-state="snapshot" aria-live="polite">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="data-status-text">Showing embedded snapshot (2026-12-31)</span>
+    </p>
+    <p class="meta-links">
+      <a href="https://github.com/makitdev/DevTab/graphs/contributors">GitHub contributors graph</a>
+      <a href="https://github.com/makitdev/DevTab/blob/main/CONTRIBUTING.md">Contributing guide</a>
+      <a href="index.html">&larr; Back to home</a>
+    </p>
+  </section>
+
+  <section class="summary-bar" aria-label="Contributor summary">
+    <div class="summary-item">
+      <span class="summary-label">Total contributors</span>
+      <span class="summary-value" id="total-contributors">3</span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">Commits on main</span>
+      <span class="summary-value" id="total-contributions">31</span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">Data source</span>
+      <span class="summary-value" id="data-source">Snapshot</span>
+    </div>
+  </section>
+
+  <section class="group-section" id="maintainers" aria-labelledby="maintainers-heading">
+    <div class="group-meta">
+      <h2 class="group-title" id="maintainers-heading">Maintainers</h2>
+      <span class="group-count" id="maintainers-count">2 accounts</span>
+      <span class="group-note"><code>makitdev</code> organization members</span>
+    </div>
+    <div class="group-body">
+      <ul class="card-grid" id="maintainers-list">
+        <li class="contrib-card is-maintainer">
+          <img class="avatar" src="https://avatars.githubusercontent.com/u/206909485?v=4" alt="heyshreee avatar" width="48" height="48" loading="lazy" referrerpolicy="no-referrer" data-login="heyshreee">
+          <div class="contrib-info">
+            <div class="contrib-head">
+              <a class="contrib-login" href="https://github.com/heyshreee">@heyshreee</a>
+              <span class="role-badge">maintainer</span>
+            </div>
+            <p class="contrib-stats">26 commits</p>
+            <p class="contrib-url"><a href="https://github.com/heyshreee">github.com/heyshreee</a></p>
+          </div>
+        </li>
+        <li class="contrib-card is-maintainer">
+          <img class="avatar" src="https://avatars.githubusercontent.com/u/142327897?v=4" alt="SriRamFevenz avatar" width="48" height="48" loading="lazy" referrerpolicy="no-referrer" data-login="SriRamFevenz">
+          <div class="contrib-info">
+            <div class="contrib-head">
+              <a class="contrib-login" href="https://github.com/SriRamFevenz">@SriRamFevenz</a>
+              <span class="role-badge">maintainer</span>
+            </div>
+            <p class="contrib-stats">4 commits</p>
+            <p class="contrib-url"><a href="https://github.com/SriRamFevenz">github.com/SriRamFevenz</a></p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="group-section" id="contributors" aria-labelledby="community-heading">
+    <div class="group-meta">
+      <h2 class="group-title" id="community-heading">Contributors</h2>
+      <span class="group-count" id="contributors-count">1 contributor</span>
+      <span class="group-note">Community contributions merged to <code>main</code></span>
+    </div>
+    <div class="group-body">
+      <ul class="card-grid" id="contributors-list">
+        <li class="contrib-card">
+          <img class="avatar" src="https://avatars.githubusercontent.com/u/31913027?v=4" alt="jeremyjpj0916 avatar" width="48" height="48" loading="lazy" referrerpolicy="no-referrer" data-login="jeremyjpj0916">
+          <div class="contrib-info">
+            <div class="contrib-head">
+              <a class="contrib-login" href="https://github.com/jeremyjpj0916">@jeremyjpj0916</a>
+            </div>
+            <p class="contrib-stats">1 commit</p>
+            <p class="contrib-url"><a href="https://github.com/jeremyjpj0916">github.com/jeremyjpj0916</a></p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="group-section" id="contribute" aria-labelledby="contribute-heading">
+    <div class="group-meta">
+      <h2 class="group-title" id="contribute-heading">Get involved</h2>
+      <span class="group-note">No build step required</span>
+    </div>
+    <div class="group-body">
+      <div class="cta-box">
+        <p>DevTab is vanilla HTML, CSS, and ES modules with zero runtime dependencies. Fixes, docs updates, and focused features are welcome.</p>
+        <div class="cta-links">
+          <a href="https://github.com/makitdev/DevTab/blob/main/CONTRIBUTING.md">Read CONTRIBUTING.md</a>
+          <a href="https://github.com/makitdev/DevTab/issues">Browse open issues</a>
+          <a href="https://github.com/makitdev/DevTab/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <span class="foot-brand">devtab <span class="foot-version">v1.4.0</span></span>
+  <nav class="foot-links" aria-label="Project">
+    <a href="https://github.com/makitdev/DevTab/blob/main/LICENSE">Apache-2.0</a>
+    <a href="https://github.com/makitdev/DevTab">GitHub</a>
+    <a href="https://github.com/makitdev/DevTab/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="contributors.html">Contributors</a>
+  </nav>
+</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  var bg = getComputedStyle(root).getPropertyValue("--bg").trim();
+  if (bg && themeMeta) themeMeta.setAttribute("content", bg);
+
+  var CONTRIBUTORS_API = "https://api.github.com/repos/makitdev/DevTab/contributors?per_page=100";
+  var REPO_API = "https://api.github.com/repos/makitdev/DevTab";
+  var MAINTAINER_LOGINS = {
+    heyshreee: true,
+    SriRamFevenz: true
+  };
+  var SNAPSHOT_CONTRIBUTORS = [
+    {
+      login: "heyshreee",
+      id: 206909485,
+      avatar_url: "https://avatars.githubusercontent.com/u/206909485?v=4",
+      html_url: "https://github.com/heyshreee",
+      type: "User",
+      contributions: 26
+    },
+    {
+      login: "SriRamFevenz",
+      id: 142327897,
+      avatar_url: "https://avatars.githubusercontent.com/u/142327897?v=4",
+      html_url: "https://github.com/SriRamFevenz",
+      type: "User",
+      contributions: 4
+    },
+    {
+      login: "jeremyjpj0916",
+      id: 31913027,
+      avatar_url: "https://avatars.githubusercontent.com/u/31913027?v=4",
+      html_url: "https://github.com/jeremyjpj0916",
+      type: "User",
+      contributions: 1
+    }
+  ];
+
+  var statusLine = document.getElementById("data-status");
+  var statusText = document.getElementById("data-status-text");
+  var totalContributorsEl = document.getElementById("total-contributors");
+  var totalContributionsEl = document.getElementById("total-contributions");
+  var dataSourceEl = document.getElementById("data-source");
+  var maintainersCountEl = document.getElementById("maintainers-count");
+  var contributorsCountEl = document.getElementById("contributors-count");
+  var maintainersList = document.getElementById("maintainers-list");
+  var contributorsList = document.getElementById("contributors-list");
+
+  function setStatus(state, message, sourceLabel) {
+    if (statusLine) statusLine.setAttribute("data-state", state);
+    if (statusText) statusText.textContent = message;
+    if (dataSourceEl && sourceLabel) dataSourceEl.textContent = sourceLabel;
+  }
+
+  function isValidProfileUrl(url) {
+    return typeof url === "string" && url.indexOf("https://github.com/") === 0;
+  }
+
+  function isValidAvatarUrl(url) {
+    return typeof url === "string" && url.indexOf("https://avatars.githubusercontent.com/") === 0;
+  }
+
+  function sanitizeContributor(item) {
+    if (!item || typeof item !== "object") return null;
+    if (item.type === "Bot") return null;
+    if (typeof item.login !== "string" || !item.login.trim()) return null;
+    if (!isValidProfileUrl(item.html_url)) return null;
+    if (!isValidAvatarUrl(item.avatar_url)) return null;
+    if (!Number.isSafeInteger(item.contributions) || item.contributions < 0) return null;
+    return {
+      login: item.login,
+      avatar_url: item.avatar_url,
+      html_url: item.html_url,
+      contributions: item.contributions
+    };
+  }
+
+  function isMaintainer(login) {
+    return Object.prototype.hasOwnProperty.call(MAINTAINER_LOGINS, login);
+  }
+
+  function avatarInitials(login) {
+    var clean = String(login || "?").replace(/[^a-zA-Z0-9]/g, "");
+    return (clean.slice(0, 2) || "?").toUpperCase();
+  }
+
+  function replaceWithFallback(img, login) {
+    if (!img || !img.parentNode) return;
+    var fallback = document.createElement("div");
+    fallback.className = "avatar avatar-fallback";
+    fallback.setAttribute("aria-hidden", "true");
+    fallback.textContent = avatarInitials(login);
+    img.parentNode.replaceChild(fallback, img);
+  }
+
+  function bindAvatarFallback(img, login) {
+    img.addEventListener("error", function () {
+      replaceWithFallback(img, login);
+    }, { once: true });
+    if (img.complete && img.naturalWidth === 0) {
+      replaceWithFallback(img, login);
+    }
+  }
+
+  function formatCommits(count) {
+    return count.toLocaleString() + (count === 1 ? " commit" : " commits");
+  }
+
+  function formatCount(count, singular, plural) {
+    return count.toLocaleString() + " " + (count === 1 ? singular : plural);
+  }
+
+  function createContributorCard(contributor, maintainer) {
+    var li = document.createElement("li");
+    li.className = maintainer ? "contrib-card is-maintainer" : "contrib-card";
+
+    var img = document.createElement("img");
+    img.className = "avatar";
+    img.src = contributor.avatar_url;
+    img.alt = contributor.login + " avatar";
+    img.width = 48;
+    img.height = 48;
+    img.loading = "lazy";
+    img.referrerPolicy = "no-referrer";
+    bindAvatarFallback(img, contributor.login);
+
+    var info = document.createElement("div");
+    info.className = "contrib-info";
+
+    var head = document.createElement("div");
+    head.className = "contrib-head";
+
+    var loginLink = document.createElement("a");
+    loginLink.className = "contrib-login";
+    loginLink.href = contributor.html_url;
+    loginLink.textContent = "@" + contributor.login;
+    head.appendChild(loginLink);
+
+    if (maintainer) {
+      var badge = document.createElement("span");
+      badge.className = "role-badge";
+      badge.textContent = "maintainer";
+      head.appendChild(badge);
+    }
+
+    var stats = document.createElement("p");
+    stats.className = "contrib-stats";
+    stats.textContent = formatCommits(contributor.contributions);
+
+    var urlP = document.createElement("p");
+    urlP.className = "contrib-url";
+    var profileLink = document.createElement("a");
+    profileLink.href = contributor.html_url;
+    profileLink.textContent = contributor.html_url.replace(/^https:\/\//, "");
+    urlP.appendChild(profileLink);
+
+    info.appendChild(head);
+    info.appendChild(stats);
+    info.appendChild(urlP);
+
+    li.appendChild(img);
+    li.appendChild(info);
+    return li;
+  }
+
+  function renderList(container, items, maintainer, emptyMessage) {
+    if (!container) return;
+    while (container.firstChild) container.removeChild(container.firstChild);
+    if (!items.length) {
+      var empty = document.createElement("li");
+      empty.className = "empty-note";
+      empty.textContent = emptyMessage;
+      container.appendChild(empty);
+      return;
+    }
+    var fragment = document.createDocumentFragment();
+    for (var i = 0; i < items.length; i++) {
+      fragment.appendChild(createContributorCard(items[i], maintainer));
+    }
+    container.appendChild(fragment);
+  }
+
+  function renderContributors(rawList) {
+    var maintainers = [];
+    var community = [];
+    var totalCommits = 0;
+
+    for (var i = 0; i < rawList.length; i++) {
+      var entry = rawList[i];
+      totalCommits += entry.contributions;
+      if (isMaintainer(entry.login)) {
+        maintainers.push(entry);
+      } else {
+        community.push(entry);
+      }
+    }
+
+    maintainers.sort(function (a, b) {
+      return b.contributions - a.contributions || a.login.localeCompare(b.login);
+    });
+    community.sort(function (a, b) {
+      return b.contributions - a.contributions || a.login.localeCompare(b.login);
+    });
+
+    if (totalContributorsEl) totalContributorsEl.textContent = rawList.length.toLocaleString();
+    if (totalContributionsEl) totalContributionsEl.textContent = totalCommits.toLocaleString();
+    if (maintainersCountEl) maintainersCountEl.textContent = formatCount(maintainers.length, "account", "accounts");
+    if (contributorsCountEl) contributorsCountEl.textContent = formatCount(community.length, "contributor", "contributors");
+
+    renderList(maintainersList, maintainers, true, "No maintainer entries returned.");
+    renderList(contributorsList, community, false, "No community contributors returned yet.");
+  }
+
+  function bindInitialAvatarFallbacks() {
+    var imgs = document.querySelectorAll("img.avatar[data-login]");
+    for (var i = 0; i < imgs.length; i++) {
+      bindAvatarFallback(imgs[i], imgs[i].getAttribute("data-login"));
+    }
+  }
+
+  function refreshContributors() {
+    setStatus("snapshot", "Showing snapshot · refreshing from GitHub API…", "Snapshot");
+    fetch(CONTRIBUTORS_API, {
+      cache: "no-store",
+      headers: { Accept: "application/vnd.github+json" }
+    })
+    .then(function (response) {
+      if (response.status === 429 || (response.status === 403 && response.headers.get("X-RateLimit-Remaining") === "0")) {
+        var limitErr = new Error("GitHub API rate limit reached");
+        limitErr.code = "rate_limit";
+        throw limitErr;
+      }
+      if (response.status === 202) {
+        var computingErr = new Error("GitHub is still computing contributor statistics");
+        computingErr.code = "computing";
+        throw computingErr;
+      }
+      if (!response.ok) {
+        var httpErr = new Error("GitHub API returned " + response.status);
+        httpErr.code = "http";
+        throw httpErr;
+      }
+      return response.json();
+    })
+    .then(function (data) {
+      if (!Array.isArray(data)) {
+        var shapeErr = new Error("GitHub API returned a non-array contributors payload");
+        shapeErr.code = "invalid";
+        throw shapeErr;
+      }
+      var hasInvalidUser = false;
+      var parsed = [];
+      for (var i = 0; i < data.length; i++) {
+        var item = data[i];
+        if (item && item.type === "Bot") continue;
+        var clean = sanitizeContributor(item);
+        if (!clean) {
+          hasInvalidUser = true;
+          break;
+        }
+        parsed.push(clean);
+      }
+      if (hasInvalidUser) {
+        var invalidErr = new Error("GitHub API returned invalid contributor records");
+        invalidErr.code = "invalid";
+        throw invalidErr;
+      }
+      if (!parsed.length) {
+        var emptyErr = new Error("GitHub API returned no contributors");
+        emptyErr.code = "empty";
+        throw emptyErr;
+      }
+      renderContributors(parsed);
+      setStatus("live", "Live data from GitHub API", "GitHub API");
+    })
+    .catch(function (error) {
+      if (error && error.code === "rate_limit") {
+        setStatus("fallback", "Showing snapshot (GitHub API rate limit reached)", "Snapshot");
+      } else if (error && error.code === "computing") {
+        setStatus("fallback", "Showing snapshot (GitHub is updating contributor stats)", "Snapshot");
+      } else if (error && error.code === "empty") {
+        setStatus("fallback", "Showing snapshot (GitHub API returned no entries)", "Snapshot");
+      } else if (error && error.code === "invalid") {
+        setStatus("fallback", "Showing snapshot (unexpected GitHub API response)", "Snapshot");
+      } else {
+        setStatus("fallback", "Showing snapshot (GitHub API unavailable)", "Snapshot");
+      }
+      console.error("Unable to refresh DevTab contributors from GitHub API.", error);
+    });
+  }
+
+  bindInitialAvatarFallbacks();
+  renderContributors(SNAPSHOT_CONTRIBUTORS);
+  refreshContributors();
+
+  var starCount = document.getElementById("star-count");
+  var starLink = document.querySelector(".github-star");
+  var starCountRequest = null;
+
+  function updateStarCount() {
+    if (!starCount || !starLink || starCountRequest || document.visibilityState !== "visible") return;
+    starCountRequest = fetch(REPO_API, {
+      cache: "no-store",
+      headers: { Accept: "application/vnd.github+json" }
+    })
+    .then(function (response) {
+      if (!response.ok) throw new Error("GitHub API returned " + response.status);
+      return response.json();
+    })
+    .then(function (repo) {
+      if (!Number.isSafeInteger(repo.stargazers_count) || repo.stargazers_count < 0) {
+        throw new Error("GitHub API returned an invalid star count");
+      }
+      var formattedCount = repo.stargazers_count.toLocaleString();
+      starCount.textContent = formattedCount;
+      starCount.title = "";
+      starLink.setAttribute("aria-label", "Star DevTab on GitHub (" + formattedCount + " stars)");
+    })
+    .catch(function (error) {
+      if (starCount.textContent === "…") {
+        starCount.textContent = "unavailable";
+        starLink.setAttribute("aria-label", "Star DevTab on GitHub (count unavailable)");
+      }
+      starCount.title = "Star count couldn't be refreshed; it may be outdated.";
+      console.error("Unable to load the DevTab GitHub star count.", error);
+    })
+    .then(function () {
+      starCountRequest = null;
+    });
+  }
+
+  updateStarCount();
+  window.setInterval(updateStarCount, 5 * 60 * 1000);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") updateStarCount();
+  });
+})();
+</script>
+</body>
+</html>

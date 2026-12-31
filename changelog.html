@@ -48,7 +48,7 @@ code{font-family:inherit;background:var(--surface);border:1px solid var(--line);
 .wordmark:hover{text-decoration:underline;text-underline-offset:4px;}
 .brand-logo{grid-column:2;justify-self:center;display:block;line-height:0;}
 .brand-logo img{width:28px;height:28px;border-radius:7px;}
-.site-nav{grid-column:3;justify-self:end;display:flex;align-items:center;gap:18px;font-size:13px;}
+.site-nav{grid-column:3;justify-self:end;display:flex;align-items:center;gap:14px;font-size:12.5px;white-space:nowrap;}
 .site-nav a{color:var(--muted);text-decoration:none;}
 .site-nav a:hover{color:var(--text);text-decoration:underline;text-underline-offset:4px;}
 .site-nav a[aria-current="page"]{color:var(--accent);}
@@ -84,18 +84,19 @@ code{font-family:inherit;background:var(--surface);border:1px solid var(--line);
 .foot-links{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;}
 .foot-links a{color:var(--muted);text-decoration:none;}
 .foot-links a:hover{color:var(--text);text-decoration:underline;text-underline-offset:3px;}
+@media (max-width:1100px){.site-head{grid-template-columns:1fr auto 1fr;gap:10px 16px;}
+.wordmark{grid-column:1;grid-row:1;}
+.brand-logo{grid-column:2;grid-row:1;}
+.site-nav{grid-column:1 / -1;grid-row:2;justify-self:center;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;}
+}
 @media (max-width:760px){.page{padding:0 18px;--rail:0px;--rail-gap:10px;}
-.site-head{padding:10px 0;gap:16px;}
-.site-nav{gap:14px;}
+.site-head{padding:10px 0;}
 .hero{padding:40px 0 32px;}
 .release{margin-top:40px;grid-template-columns:1fr;gap:16px;}
 .release-meta{position:static;}
 .site-foot{margin-top:64px;padding-bottom:32px;}
 }
-@media (max-width:520px){.site-head{grid-template-columns:1fr auto 1fr;gap:10px;}
-.wordmark{grid-column:1;grid-row:1;}
-.brand-logo{grid-column:2;grid-row:1;}
-.site-nav{grid-column:1 / -1;grid-row:2;justify-self:center;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;}
+@media (max-width:520px){.site-nav{gap:8px 12px;}
 .change-list li{padding:11px 13px;font-size:13px;}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}
@@ -113,6 +114,7 @@ code{font-family:inherit;background:var(--surface);border:1px solid var(--line);
   <nav class="site-nav" aria-label="Primary">
     <a href="index.html#demo">Demo</a>
     <a href="changelog.html" aria-current="page">Changelog</a>
+    <a href="contributors.html">Contributors</a>
     <a href="https://github.com/makitdev/DevTab">GitHub</a>
     <a class="github-star" href="https://github.com/makitdev/DevTab" aria-label="Star DevTab on GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .75a.75.75 0 0 1 .673.418l1.94 3.93 4.337.63a.75.75 0 0 1 .416 1.28l-3.138 3.058.741 4.319a.75.75 0 0 1-1.088.79L8 13.136l-3.881 2.04a.75.75 0 0 1-1.088-.79l.741-4.32L.634 7.01a.75.75 0 0 1 .416-1.28l4.337-.63 1.94-3.93A.75.75 0 0 1 8 .75Z"/></svg>
@@ -305,6 +307,7 @@ code{font-family:inherit;background:var(--surface);border:1px solid var(--line);
     <a href="https://github.com/makitdev/DevTab">GitHub</a>
     <a href="https://github.com/makitdev/DevTab/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a>
     <a href="changelog.html">Changelog</a>
+    <a href="contributors.html">Contributors</a>
   </nav>
 </footer>
 </div>
