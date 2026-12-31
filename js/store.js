@@ -1,7 +1,7 @@
 import { normalizeUrl, hostOf } from "./codec.js";
 
 export const THEMES = ["github", "matrix", "dracula", "nord", "amber", "cyber", "tokyonight", "catppuccin", "gruvbox"];
-export const EFFECTS = ["off", "rain", "matrix", "scanlines"];
+export const EFFECTS = ["off", "rain", "matrix", "scanlines", "timeline"];
 export const DENSITIES = ["comfortable", "compact"];
 export const STATUSES = ["todo", "testing", "reported", "done"];
 

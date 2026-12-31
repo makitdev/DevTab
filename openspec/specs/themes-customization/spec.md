@@ -33,10 +33,10 @@ The settings dialog (`openSettings()`) SHALL allow configuring `user` (sanitized
 - **THEN** `body.compact` is applied, tightening `.link` vertical padding to `1px` and `.group` bottom margin to `16px`
 
 ### Requirement: Optional motion-safe background rain effect
-`js/rain.js` SHALL support `off` (default), `rain` (subtle falling streaks), `matrix` (theme-accented glyphs), and `scanlines` (pure CSS overlay with zero animation loop) via `setEffect(mode)` (migrating legacy `rain: true` to `matrix`). Canvas loops SHALL pause when `document.hidden`, throttle frames, refuse to run under `prefers-reduced-motion: reduce`, handle missing 2D contexts gracefully, and clean up `requestAnimationFrame` and `resize` listeners when switched off or to `scanlines`.
+`js/rain.js` SHALL support `off` (default), `rain` (subtle falling streaks), `matrix` (theme-accented glyphs), `scanlines` (pure CSS overlay with zero animation loop), and `timeline` (emerald and gold branching sine-wave strands with temporal sparks and 1.2 s entrance surge) via `setEffect(mode)` (migrating legacy `rain: true` to `matrix`). Canvas loops SHALL pause when `document.hidden`, throttle frames, refuse to run under `prefers-reduced-motion: reduce`, handle missing 2D contexts gracefully, and clean up `requestAnimationFrame` and `resize` listeners when switched off or to `scanlines`.
 
 #### Scenario: Reduced motion suppresses rain
-- **WHEN** `settings.effect` is `"rain"` or `"matrix"` and the OS enables `prefers-reduced-motion: reduce`
+- **WHEN** `settings.effect` is `"rain"`, `"matrix"`, or `"timeline"` and the OS enables `prefers-reduced-motion: reduce`
 - **THEN** `#rain` stays hidden and no animation loop runs
 
 #### Scenario: Toggling rain off cleans up resources
@@ -50,6 +50,10 @@ The settings dialog (`openSettings()`) SHALL allow configuring `user` (sanitized
 #### Scenario: Migrating legacy rain boolean
 - **WHEN** stored or imported settings omit `effect` and set `rain: true`
 - **THEN** `effect` resolves to `"matrix"`
+
+#### Scenario: Selecting timeline ambient mode
+- **WHEN** the user sets `settings.effect` to `"timeline"` with motion enabled
+- **THEN** the `#rain` canvas displays 8 emerald (`#00FF9D`) and gold (`#FFD700`) branching strands with sparks and resets `globalCompositeOperation` and `shadowBlur` when leaving the mode
 
 ### Requirement: Accessibility and reduced-motion baseline
 The UI SHALL use semantic landmarks and ARIA attributes (`role="search"`, `role="listbox"`, `role="option"`, `role="menu"`, `role="dialog"`, `aria-modal`, `role="tablist"`, `role="tab"`, `role="timer"`, `aria-live="polite"`, `role="status"`, `role="alert"`), provide `:focus-visible` outlines (`2px solid var(--accent2)`), and disable CSS transitions under `@media (prefers-reduced-motion: reduce)`.
