@@ -387,7 +387,7 @@ input,textarea,select{font-size:16px !important;}
         <div class="carousel-bar">
           <div class="carousel-meta">
             <span class="carousel-title">~/screenshots/<span id="carousel-file">01-newtab.webp</span></span>
-            <span class="carousel-count" id="carousel-count" aria-live="polite">01 / 09</span>
+            <span class="carousel-count" id="carousel-count" aria-live="off">01 / 09</span>
           </div>
           <div class="carousel-controls">
             <div class="carousel-dots" aria-hidden="true">
@@ -401,6 +401,7 @@ input,textarea,select{font-size:16px !important;}
               <button type="button" class="carousel-dot" data-slide-to="7" tabindex="-1"></button>
               <button type="button" class="carousel-dot" data-slide-to="8" tabindex="-1"></button>
             </div>
+            <button type="button" class="carousel-btn" id="carousel-toggle" aria-label="Pause automatic slideshow" aria-pressed="false">pause</button>
             <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Previous screenshot">&larr;</button>
             <button type="button" class="carousel-btn" id="carousel-next" aria-label="Next screenshot">&rarr;</button>
           </div>
@@ -436,7 +437,7 @@ input,textarea,select{font-size:16px !important;}
             </figure>
           </div>
         </div>
-        <p class="carousel-caption" id="carousel-caption" aria-live="polite">Main new tab view (github theme): command prompt, numbered pinned shortcuts, focus timer, and grouped links.</p>
+        <p class="carousel-caption" id="carousel-caption" aria-live="off">Main new tab view (github theme): command prompt, numbered pinned shortcuts, focus timer, and grouped links.</p>
         <div class="carousel-tabs" role="tablist" aria-label="Choose a screenshot">
           <button type="button" class="carousel-tab" role="tab" aria-selected="true" data-slide-to="0" tabindex="0">new tab</button>
           <button type="button" class="carousel-tab" role="tab" aria-selected="false" data-slide-to="1" tabindex="-1">prompt</button>
@@ -449,7 +450,7 @@ input,textarea,select{font-size:16px !important;}
           <button type="button" class="carousel-tab" role="tab" aria-selected="false" data-slide-to="8" tabindex="-1">themes</button>
         </div>
       </div>
-      <p class="demo-note">Captured directly from the DevTab Chrome extension using synthetic sample data. Swipe, use arrows, or pick a tab.</p>
+      <p class="demo-note">Captured directly from the DevTab Chrome extension using synthetic sample data. Slides automatically; hover or pause to inspect. Swipe, use arrows, or pick a tab.</p>
     </div>
   </section>
 
@@ -1207,12 +1208,49 @@ test/           node:test suite</code></pre>
     var cCaption = document.getElementById("carousel-caption");
     var cPrev = document.getElementById("carousel-prev");
     var cNext = document.getElementById("carousel-next");
+    var cToggle = document.getElementById("carousel-toggle");
     var cTotal = cSlides.length;
     var cIndex = 0;
+    var AUTO_DELAY = 4500;
+    var reduceMotionMq = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+    var userPaused = Boolean(reduceMotionMq && reduceMotionMq.matches);
+    var hoverPaused = false;
+    var focusPaused = false;
+    var autoTimer = null;
 
     function pad2(n) { return n < 10 ? "0" + n : String(n); }
 
-    function goToSlide(next, focusTab) {
+    function canAutoPlay() {
+      return !userPaused && !hoverPaused && !focusPaused && !document.hidden && cTotal > 1;
+    }
+
+    function updateAutoUi() {
+      var live = userPaused ? "polite" : "off";
+      if (cCount) cCount.setAttribute("aria-live", live);
+      if (cCaption) cCaption.setAttribute("aria-live", live);
+      if (cToggle) {
+        cToggle.textContent = userPaused ? "play" : "pause";
+        cToggle.setAttribute("aria-pressed", String(userPaused));
+        cToggle.setAttribute("aria-label", userPaused ? "Play automatic slideshow" : "Pause automatic slideshow");
+      }
+    }
+
+    function stopAuto() {
+      if (autoTimer !== null) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    function startAuto() {
+      stopAuto();
+      if (!canAutoPlay()) return;
+      autoTimer = setInterval(function () {
+        goToSlide(cIndex + 1, false);
+      }, AUTO_DELAY);
+    }
+
+    function goToSlide(next, focusTab, manual) {
       cIndex = ((next % cTotal) + cTotal) % cTotal;
       cTrack.style.transform = "translateX(-" + (cIndex * 100) + "%)";
       cSlides.forEach(function (slide, i) {
@@ -1232,27 +1270,60 @@ test/           node:test suite</code></pre>
       if (cFile) cFile.textContent = active.getAttribute("data-file") || "";
       if (cCount) cCount.textContent = pad2(cIndex + 1) + " / " + pad2(cTotal);
       if (cCaption) cCaption.textContent = active.getAttribute("data-caption") || "";
+      if (manual) startAuto();
     }
 
-    if (cPrev) cPrev.addEventListener("click", function () { goToSlide(cIndex - 1, false); });
-    if (cNext) cNext.addEventListener("click", function () { goToSlide(cIndex + 1, false); });
+    if (cPrev) cPrev.addEventListener("click", function () { goToSlide(cIndex - 1, false, true); });
+    if (cNext) cNext.addEventListener("click", function () { goToSlide(cIndex + 1, false, true); });
+    if (cToggle) {
+      cToggle.addEventListener("click", function () {
+        userPaused = !userPaused;
+        updateAutoUi();
+        if (userPaused) stopAuto();
+        else startAuto();
+      });
+    }
     cTabs.forEach(function (tab) {
       tab.addEventListener("click", function () {
-        goToSlide(Number(tab.getAttribute("data-slide-to")), false);
+        goToSlide(Number(tab.getAttribute("data-slide-to")), false, true);
       });
     });
     cDots.forEach(function (dot) {
       dot.addEventListener("click", function () {
-        goToSlide(Number(dot.getAttribute("data-slide-to")), false);
+        goToSlide(Number(dot.getAttribute("data-slide-to")), false, true);
       });
     });
 
     carousel.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight") { e.preventDefault(); goToSlide(cIndex + 1, false); }
-      else if (e.key === "ArrowLeft") { e.preventDefault(); goToSlide(cIndex - 1, false); }
-      else if (e.key === "Home") { e.preventDefault(); goToSlide(0, false); }
-      else if (e.key === "End") { e.preventDefault(); goToSlide(cTotal - 1, false); }
+      if (e.key === "ArrowRight") { e.preventDefault(); goToSlide(cIndex + 1, false, true); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); goToSlide(cIndex - 1, false, true); }
+      else if (e.key === "Home") { e.preventDefault(); goToSlide(0, false, true); }
+      else if (e.key === "End") { e.preventDefault(); goToSlide(cTotal - 1, false, true); }
     });
+
+    carousel.addEventListener("mouseenter", function () { hoverPaused = true; stopAuto(); });
+    carousel.addEventListener("mouseleave", function () { hoverPaused = false; startAuto(); });
+    carousel.addEventListener("focusin", function () { focusPaused = true; stopAuto(); });
+    carousel.addEventListener("focusout", function (e) {
+      if (!carousel.contains(e.relatedTarget)) {
+        focusPaused = false;
+        startAuto();
+      }
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stopAuto();
+      else startAuto();
+    });
+    if (reduceMotionMq) {
+      var onMotionChange = function (e) {
+        userPaused = Boolean(e.matches);
+        updateAutoUi();
+        if (userPaused) stopAuto();
+        else startAuto();
+      };
+      if (reduceMotionMq.addEventListener) reduceMotionMq.addEventListener("change", onMotionChange);
+      else if (reduceMotionMq.addListener) reduceMotionMq.addListener(onMotionChange);
+    }
 
     if (cViewport) {
       var dragStartX = null;
@@ -1277,13 +1348,15 @@ test/           node:test suite</code></pre>
         var dy = e.clientY - dragStartY;
         resetDrag();
         if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-          goToSlide(dx < 0 ? cIndex + 1 : cIndex - 1, false);
+          goToSlide(dx < 0 ? cIndex + 1 : cIndex - 1, false, true);
         }
       });
       cViewport.addEventListener("pointercancel", resetDrag);
     }
 
-    goToSlide(0, false);
+    goToSlide(0, false, false);
+    updateAutoUi();
+    startAuto();
   }
 
   setTheme(root.getAttribute("data-theme") || "github");
