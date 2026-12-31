@@ -134,11 +134,89 @@ code{font-family:inherit;background:var(--surface);border:1px solid var(--line);
     </p>
   </section>
 
-  <section class="release" id="unreleased" aria-labelledby="unreleased-heading">
+  <section class="release" id="v1-4-0" aria-labelledby="v1-4-0-heading">
     <div class="release-meta">
-      <a class="release-tag" id="unreleased-heading" href="#unreleased">Unreleased</a>
-      <div><span class="release-badge unreleased">in progress</span></div>
-      <a class="release-compare" href="https://github.com/makitdev/DevTab/compare/v1.0.1...HEAD">Compare v1.0.1...HEAD &rarr;</a>
+      <a class="release-tag" id="v1-4-0-heading" href="#v1-4-0">1.4.0</a>
+      <div><span class="release-badge latest">latest release</span></div>
+      <span class="release-date">2026-12-31</span>
+      <a class="release-compare" href="https://github.com/makitdev/DevTab/releases/tag/v1.4.0">Release v1.4.0 &rarr;</a>
+      <a class="release-compare" href="https://github.com/makitdev/DevTab/compare/v1.3.0...v1.4.0">Compare v1.3.0...v1.4.0 &rarr;</a>
+    </div>
+    <div class="release-body">
+      <div class="change-group">
+        <h3><span class="change-dot" aria-hidden="true"></span>Added</h3>
+        <ul class="change-list">
+          <li><strong>Multiverse Timeline</strong> (<code>timeline</code>) ambient canvas effect featuring 8 glowing emerald (<code>#00FF9D</code>) and temporal gold (<code>#FFD700</code>) branching sine-wave strands, drifting sparks, and a 1.2&nbsp;s entrance surge settling into a subtle idle state &mdash; pausing when hidden and honoring <code>prefers-reduced-motion</code> (<a href="https://github.com/makitdev/DevTab/issues/12">#12</a>).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="release" id="v1-3-0" aria-labelledby="v1-3-0-heading">
+    <div class="release-meta">
+      <a class="release-tag" id="v1-3-0-heading" href="#v1-3-0">1.3.0</a>
+      <span class="release-date">2026-12-31</span>
+      <a class="release-compare" href="https://github.com/makitdev/DevTab/releases/tag/v1.3.0">Release v1.3.0 &rarr;</a>
+      <a class="release-compare" href="https://github.com/makitdev/DevTab/compare/v1.2.0...v1.3.0">Compare v1.2.0...v1.3.0 &rarr;</a>
+    </div>
+    <div class="release-body">
+      <div class="change-group">
+        <h3><span class="change-dot" aria-hidden="true"></span>Added</h3>
+        <ul class="change-list">
+          <li>Keyboard command palette (<code>Ctrl+K</code> / <code>Cmd+K</code>) built as a zero-dependency native <code>&lt;dialog&gt;</code> to fuzzy-filter bookmarks, built-in themes, ambient effects, density toggle, and app commands (<a href="https://github.com/makitdev/DevTab/issues/11">#11</a>).</li>
+          <li>Developer search bangs (<code>!gh</code>, <code>!mdn</code>, <code>!so</code>, <code>!npm</code>, <code>!g</code>, <code>!yt</code>, <code>!shodan</code>, <code>!edb</code>) in both the prompt and command palette, alongside existing bare prefixes.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="release" id="v1-2-0" aria-labelledby="v1-2-0-heading">
+    <div class="release-meta">
+      <a class="release-tag" id="v1-2-0-heading" href="#v1-2-0">1.2.0</a>
+      <span class="release-date">2026-12-31</span>
+      <a class="release-compare" href="https://github.com/makitdev/DevTab/releases/tag/v1.2.0">Release v1.2.0 &rarr;</a>
+      <a class="release-compare" href="https://github.com/makitdev/DevTab/compare/v1.1.0...v1.2.0">Compare v1.1.0...v1.2.0 &rarr;</a>
+    </div>
+    <div class="release-body">
+      <div class="change-group">
+        <h3><span class="change-dot" aria-hidden="true"></span>Added</h3>
+        <ul class="change-list">
+          <li>Multi-mode ambient background effects selector (<code>off</code>, <code>rain</code>, <code>matrix</code>, <code>scanlines</code>) in Settings and via the <code>effect &lt;mode&gt;</code> prompt command (<a href="https://github.com/makitdev/DevTab/issues/10">#10</a>).</li>
+          <li>Pure CSS retro monitor <code>scanlines</code> overlay running with zero canvas loop, plus subtle angled falling <code>rain</code> streaks.</li>
+        </ul>
+      </div>
+      <div class="change-group">
+        <h3><span class="change-dot changed" aria-hidden="true"></span>Changed</h3>
+        <ul class="change-list">
+          <li>Legacy <code>settings.rain: true</code> values automatically migrate to <code>settings.effect: "matrix"</code>; the <code>rain</code> command toggles between <code>matrix</code> and <code>off</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="release" id="v1-1-0" aria-labelledby="v1-1-0-heading">
+    <div class="release-meta">
+      <a class="release-tag" id="v1-1-0-heading" href="#v1-1-0">1.1.0</a>
+      <span class="release-date">2026-12-31</span>
+      <a class="release-compare" href="https://github.com/makitdev/DevTab/releases/tag/v1.1.0">Release v1.1.0 &rarr;</a>
+      <a class="release-compare" href="https://github.com/makitdev/DevTab/compare/v1.0.2...v1.1.0">Compare v1.0.2...v1.1.0 &rarr;</a>
+    </div>
+    <div class="release-body">
+      <div class="change-group">
+        <h3><span class="change-dot" aria-hidden="true"></span>Added</h3>
+        <ul class="change-list">
+          <li>Three new built-in developer color themes: <code>tokyonight</code> (Tokyo Night), <code>catppuccin</code> (Catppuccin Mocha), and <code>gruvbox</code> (Gruvbox Dark), bringing the total to nine built-in themes selectable via Settings or <code>theme &lt;name&gt;</code> (<a href="https://github.com/makitdev/DevTab/issues/9">#9</a>).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="release" id="v1-0-2" aria-labelledby="v1-0-2-heading">
+    <div class="release-meta">
+      <a class="release-tag" id="v1-0-2-heading" href="#v1-0-2">1.0.2</a>
+      <span class="release-date">2026-12-31</span>
+      <a class="release-compare" href="https://github.com/makitdev/DevTab/releases/tag/v1.0.2">Release v1.0.2 &rarr;</a>
+      <a class="release-compare" href="https://github.com/makitdev/DevTab/compare/v1.0.1...v1.0.2">Compare v1.0.1...v1.0.2 &rarr;</a>
     </div>
     <div class="release-body">
       <div class="change-group">
@@ -146,12 +224,13 @@ code{font-family:inherit;background:var(--surface);border:1px solid var(--line);
         <ul class="change-list">
           <li>Dedicated <code>manifest.firefox.json</code> with <code>chrome_settings_overrides.homepage</code> set to <code>newtab.html</code> (and omitting Chromium-only <code>favicon</code> permission) so Firefox's Home button and <code>Alt+Home</code> open DevTab while keeping <code>manifest.json</code> Chrome MV3 compatible (<a href="https://github.com/makitdev/DevTab/issues/8">#8</a>).</li>
           <li>Release workflow now builds and attaches <code>devtab-firefox-vX.Y.Z.zip</code> alongside <code>devtab-vX.Y.Z.zip</code>, and <code>scripts/validate-manifest.mjs</code> enforces parity between both manifests and rejects relative <code>chrome_settings_overrides.homepage</code> paths in <code>manifest.json</code>.</li>
+          <li>Dedicated <strong>Firefox Setup &amp; Compatibility</strong> documentation in <code>README.md</code> and Firefox local testing notes in <code>CONTRIBUTING.md</code> (<a href="https://github.com/makitdev/DevTab/issues/6">#6</a>).</li>
         </ul>
       </div>
       <div class="change-group">
         <h3><span class="change-dot" aria-hidden="true"></span>Fixed</h3>
         <ul class="change-list">
-          <li>Shortcut favicons now fall back directly to <code>&lt;origin&gt;/favicon.ico</code> (with <code>referrerPolicy="no-referrer"</code>) when the browser's local <code>/_favicon/</code> cache is unavailable or fails to load — fixing fresh Firefox installs where every link dropped to a single-letter avatar (<a href="https://github.com/makitdev/DevTab/issues/7">#7</a>). Local, loopback, private-network, link-local, <code>.local</code>, single-label, and non-<code>http(s)</code> hosts skip the remote fallback and render the letter badge directly.</li>
+          <li>Shortcut favicons now fall back directly to <code>&lt;origin&gt;/favicon.ico</code> (with <code>referrerPolicy="no-referrer"</code>) when the browser's local <code>/_favicon/</code> cache is unavailable or fails to load (<a href="https://github.com/makitdev/DevTab/issues/7">#7</a>). Local, loopback, private-network, link-local, <code>.local</code>, single-label, and non-<code>http(s)</code> hosts skip the remote fallback and render the letter badge directly.</li>
         </ul>
       </div>
       <div class="change-group">
@@ -166,7 +245,6 @@ code{font-family:inherit;background:var(--surface);border:1px solid var(--line);
   <section class="release" id="v1-0-1" aria-labelledby="v1-0-1-heading">
     <div class="release-meta">
       <a class="release-tag" id="v1-0-1-heading" href="#v1-0-1">1.0.1</a>
-      <div><span class="release-badge latest">latest release</span></div>
       <span class="release-date">2026-12-31</span>
       <a class="release-compare" href="https://github.com/makitdev/DevTab/releases/tag/v1.0.1">Release v1.0.1 &rarr;</a>
       <a class="release-compare" href="https://github.com/makitdev/DevTab/compare/v1.0.0...v1.0.1">Compare v1.0.0...v1.0.1 &rarr;</a>
@@ -221,7 +299,7 @@ code{font-family:inherit;background:var(--surface);border:1px solid var(--line);
 </main>
 
 <footer class="site-foot">
-  <span class="foot-brand">devtab <span class="foot-version">v1.0.1</span></span>
+  <span class="foot-brand">devtab <span class="foot-version">v1.4.0</span></span>
   <nav class="foot-links" aria-label="Project">
     <a href="https://github.com/makitdev/DevTab/blob/main/LICENSE">Apache-2.0</a>
     <a href="https://github.com/makitdev/DevTab">GitHub</a>
